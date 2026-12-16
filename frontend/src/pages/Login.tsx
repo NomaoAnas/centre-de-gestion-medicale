@@ -29,6 +29,7 @@ export default function Login() {
         toast({
           title: 'Connexion réussie',
           description: 'Bienvenue sur votre espace personnel.',
+          duration: 2000,
         });
         navigate('/dashboard');
       } else {
