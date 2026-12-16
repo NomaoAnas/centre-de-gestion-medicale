@@ -1,8 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
@@ -109,6 +110,16 @@
     --sidebar-accent-foreground: 210 20% 90%;
     --sidebar-border: 215 20% 20%;
     --sidebar-ring: 217 91% 55%;
+
+    /* Fonds teintés (encarts, pastilles) assombris pour garder le contraste */
+    --medical-primary-light: 217 60% 18%;
+    --medical-secondary-light: 210 70% 17%;
+    --medical-accent-light: 217 60% 18%;
+    --medical-warning-light: 38 60% 15%;
+    --medical-success-light: 142 45% 14%;
+    --medical-warning: 38 92% 58%;
+    --medical-success: 142 60% 52%;
+    --medical-secondary: 210 100% 66%;
   }
 }
 
@@ -228,5 +239,15 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply relative rounded-lg px-2 py-1 text-base font-semibold text-muted-foreground transition-colors duration-200 hover:bg-muted/60 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60;
+  }
+
+  .nav-link-mobile {
+    @apply rounded-lg px-4 py-2 text-base font-semibold transition-colors hover:bg-muted/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60;
   }
 }

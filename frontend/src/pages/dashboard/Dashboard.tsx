@@ -333,9 +333,9 @@ function EmptyState({ text }: { text: string }) {
 }
 
 const alertTones = {
-  warning: 'bg-medical-warning-light border-medical-warning/30 text-medical-warning',
-  secondary: 'bg-medical-secondary-light border-medical-secondary/30 text-medical-secondary',
-  success: 'bg-medical-success-light border-medical-success/30 text-medical-success',
+  warning: 'bg-medical-warning-light border-medical-warning/30 text-amber-700 dark:text-medical-warning',
+  secondary: 'bg-medical-secondary-light border-medical-secondary/30 text-blue-700 dark:text-medical-secondary',
+  success: 'bg-medical-success-light border-medical-success/30 text-green-700 dark:text-medical-success',
 };
 
 function Alert({
