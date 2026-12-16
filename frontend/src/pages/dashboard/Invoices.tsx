@@ -125,7 +125,7 @@ export default function Invoices() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <div className="space-y-6 animate-fade-in">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -140,8 +140,8 @@ export default function Invoices() {
           
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button onClick={resetForm}>
-                <Plus className="h-4 w-4" />
+              <Button variant="hero" onClick={resetForm}>
+                <Plus className="h-4 w-4 mr-2" />
                 Nouvelle facture
               </Button>
             </DialogTrigger>
@@ -205,7 +205,7 @@ export default function Invoices() {
                   <Button type="button" variant="outline" onClick={resetForm}>
                     Annuler
                   </Button>
-                  <Button type="submit">
+                  <Button type="submit" variant="hero">
                     {editingInvoice ? 'Enregistrer' : 'Créer'}
                   </Button>
                 </div>
@@ -289,8 +289,8 @@ export default function Invoices() {
                       </TableCell>
                     </TableRow>
                   )}
-                  {filteredInvoices.map((invoice) => (
-                    <TableRow key={invoice.id}>
+                  {filteredInvoices.map((invoice, index) => (
+                    <TableRow key={invoice.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
                       <TableCell className="hidden sm:table-cell whitespace-nowrap">
                         {formatDate(invoice.date)}
                       </TableCell>

@@ -53,7 +53,7 @@ export default function Users() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <div className="space-y-6 animate-fade-in">
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
@@ -67,8 +67,8 @@ export default function Users() {
 
         {/* Role Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {roleStats.map((stat) => (
-            <Card key={stat.role} variant="elevated">
+          {roleStats.map((stat, index) => (
+            <Card key={stat.role} variant="elevated" className="animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
               <CardContent className="p-4 text-center">
                 <div className="text-2xl font-bold text-primary">{stat.count}</div>
                 <div className="text-sm text-muted-foreground">{stat.label}</div>
@@ -120,8 +120,8 @@ export default function Users() {
                       </TableCell>
                     </TableRow>
                   )}
-                  {filteredUsers.map((user) => (
-                    <TableRow key={user.id}>
+                  {filteredUsers.map((user, index) => (
+                    <TableRow key={user.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
                       <TableCell>
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="h-10 w-10 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium">

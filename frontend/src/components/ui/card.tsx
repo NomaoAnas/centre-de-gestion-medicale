@@ -4,13 +4,13 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const cardVariants = cva(
-  "rounded-xl border bg-card text-card-foreground shadow-card",
+  "rounded-xl border bg-card text-card-foreground transition-all duration-200",
   {
     variants: {
       variant: {
-        default: "",
-        elevated: "",
-        glass: "",
+        default: "shadow-sm",
+        elevated: "shadow-lg hover:shadow-xl",
+        glass: "backdrop-blur-xl bg-white/80 border-white/30",
       },
     },
     defaultVariants: {

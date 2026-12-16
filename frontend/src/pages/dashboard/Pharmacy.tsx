@@ -106,7 +106,7 @@ export default function Pharmacy() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <div className="space-y-6 animate-fade-in">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -121,8 +121,8 @@ export default function Pharmacy() {
           
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button onClick={resetForm}>
-                <Plus className="h-4 w-4" />
+              <Button variant="hero" onClick={resetForm}>
+                <Plus className="h-4 w-4 mr-2" />
                 Nouveau médicament
               </Button>
             </DialogTrigger>
@@ -177,7 +177,7 @@ export default function Pharmacy() {
                   <Button type="button" variant="outline" onClick={resetForm}>
                     Annuler
                   </Button>
-                  <Button type="submit">
+                  <Button type="submit" variant="hero">
                     {editingMedication ? 'Enregistrer' : 'Ajouter'}
                   </Button>
                 </div>
@@ -260,8 +260,8 @@ export default function Pharmacy() {
                       </TableCell>
                     </TableRow>
                   )}
-                  {filteredMedications.map((medication) => (
-                    <TableRow key={medication.id}>
+                  {filteredMedications.map((medication, index) => (
+                    <TableRow key={medication.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
                       <TableCell className="hidden sm:table-cell font-medium">{medication.referenceMedicament}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3">

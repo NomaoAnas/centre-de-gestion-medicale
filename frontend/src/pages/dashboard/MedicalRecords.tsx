@@ -99,7 +99,7 @@ export default function MedicalRecords() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <div className="space-y-6 animate-fade-in">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -180,8 +180,8 @@ export default function MedicalRecords() {
                     {user?.role === 'doctor' && (
                       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                         <DialogTrigger asChild>
-                          <Button size="sm" onClick={() => setFormData({ ...formData, patientId: patient.id })}>
-                            <Plus className="h-4 w-4" />
+                          <Button variant="hero" size="sm" onClick={() => setFormData({ ...formData, patientId: patient.id })}>
+                            <Plus className="h-4 w-4 mr-2" />
                             Ajouter historique
                           </Button>
                         </DialogTrigger>
@@ -244,7 +244,7 @@ export default function MedicalRecords() {
                               <Button type="button" variant="outline" onClick={resetForm}>
                                 Annuler
                               </Button>
-                              <Button type="submit">
+                              <Button type="submit" variant="hero">
                                 Enregistrer
                               </Button>
                             </div>
@@ -298,7 +298,7 @@ export default function MedicalRecords() {
                   <CardContent>
                     {getPatientHistory(patient.id).length > 0 ? (
                       <Accordion type="single" collapsible className="w-full">
-                        {getPatientHistory(patient.id).map((history) => (
+                        {getPatientHistory(patient.id).map((history, index) => (
                           <AccordionItem key={history.id} value={history.id}>
                             <AccordionTrigger className="hover:no-underline">
                               <div className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-1 text-left">
