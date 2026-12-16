@@ -1,24 +1,22 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Footer from '@/components/layout/Footer';
 import {
-  Heart,
   Calendar,
-  Users,
-  Shield,
-  Clock,
-  Award,
+  FileText,
+  Pill,
+  Receipt,
   ArrowRight,
-  ArrowLeft,
-  Phone,
-  Mail,
-  MapPin,
-  CheckCircle,
   ChevronLeft,
   ChevronRight,
+  ConciergeBell,
+  Stethoscope,
+  User,
+  BarChart3,
+  Layers,
 } from 'lucide-react';
 
 import heroImage from '@/assets/hero-medical-team.jpg';
@@ -34,28 +32,37 @@ import orthopedicsImg from '@/assets/specialty-orthopedics.jpg';
 const features = [
   {
     icon: Calendar,
-    title: 'Prise de rendez-vous',
-    description: 'Réservez facilement vos consultations en ligne 24h/24.',
+    title: 'Rendez-vous',
+    description: 'Planification des consultations par médecin et par spécialité, suivi du statut de chaque rendez-vous.',
     color: 'from-blue-500 to-blue-600',
   },
   {
-    icon: Users,
-    title: 'Équipe médicale',
-    description: 'Des médecins spécialisés et dévoués à votre santé.',
+    icon: FileText,
+    title: 'Dossiers médicaux',
+    description: 'Historique des consultations, examens et traitements de chaque patient, accessible au médecin.',
     color: 'from-emerald-500 to-emerald-600',
   },
   {
-    icon: Shield,
-    title: 'Données sécurisées',
-    description: 'Vos informations médicales protégées et confidentielles.',
+    icon: Pill,
+    title: 'Pharmacie',
+    description: 'Inventaire des médicaments, mise à jour des quantités et alerte en cas de stock faible.',
     color: 'from-violet-500 to-violet-600',
   },
   {
-    icon: Clock,
-    title: 'Suivi continu',
-    description: 'Accédez à votre dossier médical à tout moment.',
+    icon: Receipt,
+    title: 'Facturation',
+    description: 'Création des factures, suivi des paiements et des montants restant à encaisser.',
     color: 'from-amber-500 to-amber-600',
   },
+];
+
+const roleSpaces = [
+  { icon: ConciergeBell, title: 'Réception', description: 'Enregistre les patients et organise les rendez-vous.' },
+  { icon: Stethoscope, title: 'Médecin', description: 'Consulte ses rendez-vous et tient les dossiers médicaux.' },
+  { icon: User, title: 'Patient', description: 'Retrouve ses rendez-vous, son dossier et ses factures.' },
+  { icon: Pill, title: 'Pharmacie', description: 'Gère le stock de médicaments.' },
+  { icon: Receipt, title: 'Caisse', description: 'Émet les factures et enregistre les paiements.' },
+  { icon: BarChart3, title: 'Direction', description: "Supervise les médecins, les utilisateurs et l'activité." },
 ];
 
 
@@ -102,43 +109,6 @@ const specialties = [
   },
 ];
 
-const stats = [
-  { label: 'Patients', value: 15000 },
-  { label: 'Médecins', value: 40 },
-  { label: 'Spécialités', value: 8 },
-  { label: 'Disponibilité', value: '24/7' },
-];
-
-function AnimatedCounter({ target, className }: { target: number | string, className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (typeof target !== 'number') return;
-    let start = 0;
-    const end = target;
-    if (start === end || isNaN(end)) return;
-    let current = start;
-    const duration = 1000;
-    const increment = end / (duration / 16);
-    function step() {
-      current += increment;
-      if (ref.current) {
-        if (current < end) {
-          ref.current.textContent = Math.floor(current).toString();
-          requestAnimationFrame(step);
-        } else {
-          ref.current.textContent = end.toString();
-        }
-      }
-    }
-    step();
-  }, [target]);
-  if (typeof target === 'string') {
-    return <div className={className}>{target}</div>;
-  }
-  return <div ref={ref} className={className}>0</div>;
-}
-
-
 export default function Index() {
   const [currentSpecialty, setCurrentSpecialty] = useState(0);
 
@@ -168,8 +138,8 @@ export default function Index() {
             {/* Left Content */}
             <div className="text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6 animate-fade-in">
-                <Award className="h-4 w-4" />
-                Centre médical certifié
+                <Layers className="h-4 w-4" />
+                Plateforme de gestion médicale
               </div>
               
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 animate-slide-up">
@@ -178,8 +148,8 @@ export default function Index() {
               </h1>
               
               <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl animate-slide-up" style={{ animationDelay: '0.1s' }}>
-                Bienvenue au Centre de Gestion Médicale. 
-                Une équipe de professionnels dévoués pour prendre soin de vous et votre famille.
+                Rendez-vous, dossiers médicaux, pharmacie et facturation réunis dans une seule
+                application, avec un espace adapté à chaque métier du centre.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-slide-up" style={{ animationDelay: '0.2s' }}>
@@ -190,9 +160,9 @@ export default function Index() {
                   </Link>
                 </Button>
                 <Button variant="hero-outline" size="xl" asChild>
-                  <Link to="/login">
-                    Espace Extranet
-                  </Link>
+                  <a href="#fonctionnalites">
+                    Découvrir les fonctionnalités
+                  </a>
                 </Button>
               </div>
             </div>
@@ -206,38 +176,25 @@ export default function Index() {
                     className="w-full object-cover max-h-64 md:max-h-80 lg:max-h-96"
                   />
                 </div>
-              {/* Floating Card */}
-              <div className="absolute -bottom-6 -left-6 bg-card p-4 rounded-2xl shadow-xl border border-border animate-float">
-                <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-full gradient-primary flex items-center justify-center">
-                    <CheckCircle className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <div>
-                    <p className="font-semibold">+15 000</p>
-                    <p className="text-sm text-muted-foreground">Patients satisfaits</p>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
+      {/* Espaces par métier */}
       <section className="py-12 bg-card border-y border-border">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-                {stat.value === '24/7' ? (
-                  <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">24/7</div>
-                ) : (
-                  <div className="flex items-center justify-center">
-                    <AnimatedCounter target={stat.value} className="text-3xl md:text-4xl font-bold text-gradient mb-2" />
-                    <span className="text-2xl md:text-3xl font-bold text-gradient mb-2 ml-1">+</span>
-                  </div>
-                )}
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
+          <h2 className="text-center text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-8">
+            Un espace pour chaque métier
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            {roleSpaces.map((space, index) => (
+              <div key={space.title} className="text-center animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
+                <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-3">
+                  <space.icon className="h-6 w-6" />
+                </div>
+                <div className="font-semibold mb-1">{space.title}</div>
+                <div className="text-sm text-muted-foreground">{space.description}</div>
               </div>
             ))}
           </div>
@@ -245,15 +202,17 @@ export default function Index() {
       </section>
 
 
-      {/* Features Section - Improved Style */}
-      <section className="py-20 lg:py-28 relative overflow-hidden">
+      {/* Fonctionnalités */}
+      <section id="fonctionnalites" className="py-20 lg:py-28 relative overflow-hidden scroll-mt-16">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/5 to-background" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
            <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Pourquoi choisir <span className="text-gradient">notre centre</span> ?
+            Les <span className="text-gradient">fonctionnalités</span>
           </h2>
-
+            <p className="text-lg text-muted-foreground">
+              Chaque domaine est porté par un service indépendant, réuni ici dans une interface commune.
+            </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -282,7 +241,7 @@ export default function Index() {
               Nos <span className="text-gradient">spécialités</span>
             </h2>
             <p className="text-lg text-muted-foreground">
-              Une équipe de médecins spécialisés pour répondre à tous vos besoins de santé.
+              Les spécialités gérées dans la plateforme : chaque médecin y est rattaché pour la prise de rendez-vous.
             </p>
           </div>
 
@@ -294,7 +253,7 @@ export default function Index() {
                 variant="outline"
                 size="icon"
                 className="hidden md:flex h-12 w-12 rounded-full shrink-0 border-2"
-                onClick={prevSpecialty}
+                onClick={prevSpecialty} aria-label="Spécialité précédente"
               >
                 <ChevronLeft className="h-6 w-6" />
               </Button>
@@ -333,7 +292,7 @@ export default function Index() {
                 variant="outline"
                 size="icon"
                 className="hidden md:flex h-12 w-12 rounded-full shrink-0 border-2"
-                onClick={nextSpecialty}
+                onClick={nextSpecialty} aria-label="Spécialité suivante"
               >
                 <ChevronRight className="h-6 w-6" />
               </Button>
@@ -341,10 +300,10 @@ export default function Index() {
 
             {/* Mobile Navigation */}
             <div className="flex md:hidden justify-center gap-4 mt-6">
-              <Button variant="outline" size="icon" onClick={prevSpecialty}>
+              <Button variant="outline" size="icon" onClick={prevSpecialty} aria-label="Spécialité précédente">
                 <ChevronLeft className="h-5 w-5" />
               </Button>
-              <Button variant="outline" size="icon" onClick={nextSpecialty}>
+              <Button variant="outline" size="icon" onClick={nextSpecialty} aria-label="Spécialité suivante">
                 <ChevronRight className="h-5 w-5" />
               </Button>
             </div>
@@ -355,6 +314,7 @@ export default function Index() {
                 <button
                   key={index}
                   onClick={() => setCurrentSpecialty(index)}
+                  aria-label={`Afficher la spécialité ${index + 1}`}
                   className={`h-2 rounded-full transition-all duration-300 ${
                     index === currentSpecialty ? 'w-8 bg-primary' : 'w-2 bg-primary/30'
                   }`}
@@ -377,15 +337,15 @@ export default function Index() {
               
               <div className="relative z-10 max-w-2xl">
                 <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
-                  Prêt à prendre soin de votre santé ?
+                  Essayez la démonstration
                 </h2>
                 <p className="text-primary-foreground/80 mb-8">
-                  Rejoignez des milliers de patients satisfaits et bénéficiez d'un suivi médical personnalisé.
+                  Connectez-vous avec l'un des comptes de démonstration pour parcourir l'espace de chaque métier.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button size="lg" className="bg-white text-primary hover:bg-white/90" asChild>
                     <Link to="/login">
-                      Commencer
+                      Se connecter
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Link>
                   </Button>
