@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Logo, APP_NAME } from '@/components/Logo';
 import { useToast } from '@/hooks/use-toast';
+import { mockUsers } from '@/data/mockData';
 import { Navbar } from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
@@ -15,7 +16,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, getRoleLabel } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -142,6 +143,24 @@ export default function Login() {
                         )}
                       </Button>
                     </form>
+
+                    <div className="mt-6 border-t pt-4">
+                      <p className="text-sm font-medium mb-1">Comptes de démonstration</p>
+                      <p className="text-xs text-muted-foreground mb-3">Cliquez sur un compte pour remplir le formulaire (n'importe quel mot de passe).</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {mockUsers.map((u) => (
+                          <button
+                            key={u.id}
+                            type="button"
+                            onClick={() => { setEmail(u.email); setPassword('demo'); }}
+                            className="text-left rounded-lg border px-3 py-2 hover:bg-muted transition-colors"
+                          >
+                            <span className="block text-sm font-medium">{getRoleLabel(u.role)}</span>
+                            <span className="block text-xs text-muted-foreground break-all">{u.email}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
