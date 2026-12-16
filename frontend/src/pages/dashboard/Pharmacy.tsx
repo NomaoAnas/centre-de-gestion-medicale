@@ -112,7 +112,7 @@ export default function Pharmacy() {
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <Pill className="h-6 w-6 text-primary" />
-              Gestion de la Pharmacie
+              Gestion de la pharmacie
             </h1>
             <p className="text-muted-foreground">
               {medications.length} médicament(s) • {totalStock} unités en stock
@@ -123,7 +123,7 @@ export default function Pharmacy() {
             <DialogTrigger asChild>
               <Button variant="hero" onClick={resetForm}>
                 <Plus className="h-4 w-4 mr-2" />
-                Nouveau Médicament
+                Nouveau médicament
               </Button>
             </DialogTrigger>
             <DialogContent>
@@ -156,7 +156,7 @@ export default function Pharmacy() {
                     id="nomMedicament"
                     value={formData.nomMedicament}
                     onChange={(e) => setFormData({ ...formData, nomMedicament: e.target.value })}
-                    placeholder="Paracétamol 500mg"
+                    placeholder="Paracétamol 500 mg"
                     required
                   />
                 </div>
@@ -245,47 +245,54 @@ export default function Pharmacy() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Référence</TableHead>
+                    <TableHead className="hidden sm:table-cell">Référence</TableHead>
                     <TableHead>Nom du médicament</TableHead>
                     <TableHead>Quantité</TableHead>
-                    <TableHead>Statut</TableHead>
+                    <TableHead className="hidden sm:table-cell">Statut</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
+                  {filteredMedications.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
+                        Aucun médicament ne correspond à la recherche.
+                      </TableCell>
+                    </TableRow>
+                  )}
                   {filteredMedications.map((medication, index) => (
                     <TableRow key={medication.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
-                      <TableCell className="font-medium">{medication.referenceMedicament}</TableCell>
+                      <TableCell className="hidden sm:table-cell font-medium">{medication.referenceMedicament}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                          <div className="hidden sm:flex h-10 w-10 shrink-0 rounded-xl bg-primary/10 items-center justify-center">
                             <Pill className="h-5 w-5 text-primary" />
                           </div>
-                          <span className="font-medium">{medication.nomMedicament}</span>
+                          <div>
+                            <span className="font-medium">{medication.nomMedicament}</span>
+                            <p className="text-sm text-muted-foreground sm:hidden">{medication.referenceMedicament}</p>
+                            <div className="mt-1 sm:hidden"><StockBadge quantite={medication.quantite} /></div>
+                          </div>
                         </div>
                       </TableCell>
                       <TableCell>
                         <span className="text-lg font-semibold">{medication.quantite}</span>
                       </TableCell>
-                      <TableCell>
-                        {medication.quantite === 0 ? (
-                          <Badge variant="destructive">Rupture</Badge>
-                        ) : medication.quantite < 100 ? (
-                          <Badge variant="warning">Stock faible</Badge>
-                        ) : (
-                          <Badge variant="success">En stock</Badge>
-                        )}
+                      <TableCell className="hidden sm:table-cell">
+                        <StockBadge quantite={medication.quantite} />
                       </TableCell>
                       <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="icon" onClick={() => handleEdit(medication)}>
+                        <div className="flex justify-end gap-1">
+                          <Button variant="ghost" size="icon" onClick={() => handleEdit(medication)} aria-label="Modifier">
                             <Edit className="h-4 w-4" />
                           </Button>
-                          <Button 
-                            variant="ghost" 
-                            size="icon" 
+                          <Button
+                            variant="ghost"
+                            size="icon"
                             onClick={() => handleDecrease(medication.id)}
                             disabled={medication.quantite === 0}
+                            aria-label="Retirer une unité"
+                            title="Retirer une unité"
                           >
                             <Minus className="h-4 w-4 text-destructive" />
                           </Button>
@@ -301,4 +308,10 @@ export default function Pharmacy() {
       </div>
     </DashboardLayout>
   );
+}
+
+function StockBadge({ quantite }: { quantite: number }) {
+  if (quantite === 0) return <Badge variant="destructive">Rupture</Badge>;
+  if (quantite < 100) return <Badge variant="warning">Stock faible</Badge>;
+  return <Badge variant="success">En stock</Badge>;
 }

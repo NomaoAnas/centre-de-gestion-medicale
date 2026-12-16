@@ -8,6 +8,10 @@ export interface User {
   prenom: string;
   telephone?: string;
   createdAt: Date;
+  /** Fiche patient liée (compte patient) */
+  patientId?: string;
+  /** Fiche médecin liée (compte médecin) */
+  doctorId?: string;
 }
 
 export interface Patient {

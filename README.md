@@ -28,7 +28,7 @@ Une application unique, avec un espace adapté à chaque métier (réceptionnist
 |---|
 | ![Factures](docs/screenshots/invoices.png) |
 
-L'interface web fonctionne pour l'instant avec des données de démonstration. Comptes de test : `directeur@clinique.ma`, `docteur@clinique.ma`, `caissier@clinique.ma`, `pharmacien@clinique.ma`, `reception@clinique.ma`, `patient@clinique.ma` (n'importe quel mot de passe).
+L'interface web fonctionne pour l'instant avec des données de démonstration. Comptes de test : `directeur@clinique.tn`, `docteur@clinique.tn`, `caissier@clinique.tn`, `pharmacien@clinique.tn`, `reception@clinique.tn`, `patient@clinique.tn` (n'importe quel mot de passe).
 
 ## Les services
 

@@ -32,12 +32,13 @@ import { mockPatients, mockMedicalHistory } from '@/data/mockData';
 import { MedicalHistory } from '@/types';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
+import { formatDate } from '@/lib/utils';
 
 const HISTORY_TYPES = ['Consultation', 'Examen', 'Traitement', 'Chirurgie', 'Hospitalisation'];
 
 export default function MedicalRecords() {
   const [medicalHistory, setMedicalHistory] = useState<MedicalHistory[]>(mockMedicalHistory);
-  const [selectedPatient, setSelectedPatient] = useState<string | null>(null);
+  const [selectedPatient, setSelectedPatient] = useState<string | null>(mockPatients[0]?.id ?? null);
   const [searchQuery, setSearchQuery] = useState('');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { toast } = useToast();
@@ -59,7 +60,9 @@ export default function MedicalRecords() {
   );
 
   const getPatientHistory = (patientId: string) => {
-    return medicalHistory.filter((h) => h.patientId === patientId);
+    return medicalHistory
+      .filter((h) => h.patientId === patientId)
+      .sort((a, b) => b.date.localeCompare(a.date));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -102,7 +105,7 @@ export default function MedicalRecords() {
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <FileText className="h-6 w-6 text-primary" />
-              Dossiers Médicaux
+              Dossiers médicaux
             </h1>
             <p className="text-muted-foreground">
               Consultez et gérez les dossiers médicaux des patients
@@ -127,6 +130,9 @@ export default function MedicalRecords() {
             </CardHeader>
             <CardContent className="max-h-[500px] overflow-y-auto">
               <div className="space-y-2">
+                {filteredPatients.length === 0 && (
+                  <p className="py-6 text-center text-sm text-muted-foreground">Aucun patient ne correspond à la recherche.</p>
+                )}
                 {filteredPatients.map((p) => (
                   <button
                     key={p.id}
@@ -169,7 +175,7 @@ export default function MedicalRecords() {
                       <CardTitle className="text-xl">
                         {patient.prenom} {patient.nom}
                       </CardTitle>
-                      <p className="text-muted-foreground">CIN: {patient.numero_cin}</p>
+                      <p className="text-muted-foreground">CIN : {patient.numero_cin}</p>
                     </div>
                     {user?.role === 'doctor' && (
                       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -260,7 +266,7 @@ export default function MedicalRecords() {
                         <Calendar className="h-5 w-5 text-primary" />
                         <div>
                           <p className="text-sm text-muted-foreground">Date de naissance</p>
-                          <p className="font-medium">{new Date(patient.date_naissance).toLocaleDateString('fr-FR')}</p>
+                          <p className="font-medium">{formatDate(patient.date_naissance)}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/50">
@@ -295,11 +301,11 @@ export default function MedicalRecords() {
                         {getPatientHistory(patient.id).map((history, index) => (
                           <AccordionItem key={history.id} value={history.id}>
                             <AccordionTrigger className="hover:no-underline">
-                              <div className="flex items-center gap-3 text-left">
+                              <div className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-1 text-left">
                                 <Badge variant="medical">{history.type}</Badge>
                                 <span className="font-medium">{history.titre}</span>
-                                <span className="text-sm text-muted-foreground ml-auto mr-4">
-                                  {new Date(history.date).toLocaleDateString('fr-FR')}
+                                <span className="text-sm text-muted-foreground sm:ml-auto mr-4">
+                                  {formatDate(history.date)}
                                 </span>
                               </div>
                             </AccordionTrigger>

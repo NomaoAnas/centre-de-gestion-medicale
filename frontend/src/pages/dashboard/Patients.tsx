@@ -32,12 +32,14 @@ import { Plus, Search, Edit, Trash2, Eye, Users } from 'lucide-react';
 import { mockPatients } from '@/data/mockData';
 import { Patient, BLOOD_GROUPS } from '@/types';
 import { useToast } from '@/hooks/use-toast';
+import { formatDate } from '@/lib/utils';
 
 export default function Patients() {
   const [patients, setPatients] = useState<Patient[]>(mockPatients);
   const [searchQuery, setSearchQuery] = useState('');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingPatient, setEditingPatient] = useState<Patient | null>(null);
+  const [viewingPatient, setViewingPatient] = useState<Patient | null>(null);
   const { toast } = useToast();
 
   const [formData, setFormData] = useState<Partial<Patient>>({
@@ -125,7 +127,7 @@ export default function Patients() {
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <Users className="h-6 w-6 text-primary" />
-              Gestion des Patients
+              Gestion des patients
             </h1>
             <p className="text-muted-foreground">
               {patients.length} patient(s) enregistré(s)
@@ -136,7 +138,7 @@ export default function Patients() {
             <DialogTrigger asChild>
               <Button variant="hero" onClick={() => { setEditingPatient(null); resetForm(); }}>
                 <Plus className="h-4 w-4 mr-2" />
-                Nouveau Patient
+                Nouveau patient
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -150,7 +152,7 @@ export default function Patients() {
               </DialogHeader>
               
               <form onSubmit={handleSubmit} className="space-y-4 mt-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="numero_cin">Numéro CIN *</Label>
                     <Input
@@ -172,7 +174,7 @@ export default function Patients() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="nom">Nom *</Label>
                     <Input
@@ -193,7 +195,7 @@ export default function Patients() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="date_naissance">Date de naissance *</Label>
                     <Input
@@ -247,7 +249,7 @@ export default function Patients() {
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="ville">Ville *</Label>
                     <Input
@@ -303,45 +305,53 @@ export default function Patients() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>CIN</TableHead>
+                    <TableHead className="hidden sm:table-cell">CIN</TableHead>
                     <TableHead>Nom complet</TableHead>
-                    <TableHead>Téléphone</TableHead>
-                    <TableHead>Ville</TableHead>
-                    <TableHead>Groupe sanguin</TableHead>
+                    <TableHead className="hidden lg:table-cell">Téléphone</TableHead>
+                    <TableHead className="hidden md:table-cell">Ville</TableHead>
+                    <TableHead className="hidden md:table-cell">Groupe sanguin</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
+                  {filteredPatients.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
+                        Aucun patient ne correspond à la recherche.
+                      </TableCell>
+                    </TableRow>
+                  )}
                   {filteredPatients.map((patient, index) => (
                     <TableRow key={patient.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
-                      <TableCell className="font-medium">{patient.numero_cin}</TableCell>
+                      <TableCell className="hidden sm:table-cell font-medium">{patient.numero_cin}</TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-3">
-                          <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium text-sm">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="h-8 w-8 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium text-sm">
                             {patient.prenom[0]}{patient.nom[0]}
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <p className="font-medium">{patient.prenom} {patient.nom}</p>
-                            <p className="text-sm text-muted-foreground">{patient.email}</p>
+                            <p className="text-sm text-muted-foreground break-all">{patient.email}</p>
+                            <p className="text-sm text-muted-foreground sm:hidden">CIN {patient.numero_cin} · {patient.ville}</p>
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell>{patient.telephone}</TableCell>
-                      <TableCell>{patient.ville}</TableCell>
-                      <TableCell>
+                      <TableCell className="hidden lg:table-cell whitespace-nowrap">{patient.telephone}</TableCell>
+                      <TableCell className="hidden md:table-cell">{patient.ville}</TableCell>
+                      <TableCell className="hidden md:table-cell">
                         {patient.groupe_sanguin && (
                           <Badge variant="medical">{patient.groupe_sanguin}</Badge>
                         )}
                       </TableCell>
                       <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="icon">
+                        <div className="flex justify-end gap-1">
+                          <Button variant="ghost" size="icon" onClick={() => setViewingPatient(patient)} aria-label="Voir la fiche">
                             <Eye className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => handleEdit(patient)}>
+                          <Button variant="ghost" size="icon" onClick={() => handleEdit(patient)} aria-label="Modifier">
                             <Edit className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => handleDelete(patient.id)}>
+                          <Button variant="ghost" size="icon" onClick={() => handleDelete(patient.id)} aria-label="Supprimer">
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         </div>
@@ -353,6 +363,35 @@ export default function Patients() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Fiche patient (lecture) */}
+        <Dialog open={viewingPatient !== null} onOpenChange={(open) => !open && setViewingPatient(null)}>
+          <DialogContent className="max-w-lg">
+            {viewingPatient && (
+              <>
+                <DialogHeader>
+                  <DialogTitle>{viewingPatient.prenom} {viewingPatient.nom}</DialogTitle>
+                  <DialogDescription>CIN {viewingPatient.numero_cin}</DialogDescription>
+                </DialogHeader>
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 mt-2 text-sm">
+                  {[
+                    ['Date de naissance', formatDate(viewingPatient.date_naissance)],
+                    ['Sexe', viewingPatient.sexe === 'F' ? 'Féminin' : 'Masculin'],
+                    ['Groupe sanguin', viewingPatient.groupe_sanguin || 'Non renseigné'],
+                    ['Téléphone', viewingPatient.telephone],
+                    ['Email', viewingPatient.email],
+                    ['Adresse', `${viewingPatient.adresse}, ${viewingPatient.ville}`],
+                  ].map(([label, value]) => (
+                    <div key={label}>
+                      <dt className="text-muted-foreground">{label}</dt>
+                      <dd className="font-medium break-words">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </DashboardLayout>
   );

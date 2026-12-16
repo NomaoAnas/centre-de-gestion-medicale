@@ -4,8 +4,10 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { FloatingLabelInput } from '@/components/ui/floating-label-input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Heart, ArrowLeft, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Logo, APP_NAME } from '@/components/Logo';
 import { useToast } from '@/hooks/use-toast';
+import { mockUsers } from '@/data/mockData';
 import { Navbar } from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
@@ -14,7 +16,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, getRoleLabel } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -28,6 +30,7 @@ export default function Login() {
         toast({
           title: 'Connexion réussie',
           description: 'Bienvenue sur votre espace personnel.',
+          duration: 2000,
         });
         navigate('/dashboard');
       } else {
@@ -49,20 +52,18 @@ export default function Login() {
   };
 
   const demoAccounts = [
-    { email: 'reception@clinique.ma', role: 'Réceptionniste' },
-    { email: 'patient@clinique.ma', role: 'Patient' },
-    { email: 'docteur@clinique.ma', role: 'Médecin' },
-    { email: 'directeur@clinique.ma', role: 'Directeur' },
-    { email: 'pharmacien@clinique.ma', role: 'Pharmacien' },
-    { email: 'caissier@clinique.ma', role: 'Caissier' },
+    { email: 'reception@clinique.tn', role: 'Réceptionniste' },
+    { email: 'patient@clinique.tn', role: 'Patient' },
+    { email: 'docteur@clinique.tn', role: 'Médecin' },
+    { email: 'directeur@clinique.tn', role: 'Directeur' },
+    { email: 'pharmacien@clinique.tn', role: 'Pharmacien' },
+    { email: 'caissier@clinique.tn', role: 'Caissier' },
   ];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <div className="min-h-screen bg-background flex flex-col">
-        <Navbar />
-        <main className="flex-1 flex items-center justify-center mt-12">
+        <main className="flex-1 flex items-center justify-center mt-12 px-4">
           <div className="flex w-full max-w-5xl items-stretch justify-center gap-0 py-8">
             {/* Conteneur fusionné avec bordure arrondie */}
             <div className="flex flex-col lg:flex-row w-full border border-border bg-background rounded-2xl shadow-none overflow-hidden">
@@ -79,11 +80,9 @@ export default function Login() {
               <div className="flex flex-col items-center justify-center px-6 py-10 lg:w-1/2">
                 
                 <Card variant="elevated" className="animate-scale-in bg-background shadow-none hover:shadow-none w-full border-0">
-                  <div className="flex flex-col items-center gap-3 mb-6 mt-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm overflow-hidden">
-                      <img src="/logo.png" alt="Logo" className="h-10 w-10 object-cover rounded-lg" />
-                    </div>
-                    <span className="text-2xl font-bold text-gradient">Centre de Gestion Médicale</span>
+                  <div className="flex flex-col items-center gap-3 mb-6 mt-4 text-center">
+                    <Logo size="lg" withName={false} />
+                    <span className="text-2xl font-bold text-gradient">{APP_NAME}</span>
                   </div>
                   <CardHeader className="space-y-1">
                     <CardTitle className="text-2xl font-bold">Connectez-Vous</CardTitle>
@@ -144,14 +143,30 @@ export default function Login() {
                         )}
                       </Button>
                     </form>
+
+                    <div className="mt-6 border-t pt-4">
+                      <p className="text-sm font-medium mb-1">Comptes de démonstration</p>
+                      <p className="text-xs text-muted-foreground mb-3">Cliquez sur un compte pour remplir le formulaire (n'importe quel mot de passe).</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {mockUsers.map((u) => (
+                          <button
+                            key={u.id}
+                            type="button"
+                            onClick={() => { setEmail(u.email); setPassword('demo'); }}
+                            className="text-left rounded-lg border px-3 py-2 hover:bg-muted transition-colors"
+                          >
+                            <span className="block text-sm font-medium">{getRoleLabel(u.role)}</span>
+                            <span className="block text-xs text-muted-foreground break-all">{u.email}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
             </div>
           </div>
         </main>
-      
-      </div>
-        </div>
+    </div>
   );
 }

@@ -2,7 +2,8 @@ import React from "react";
 
 
 import { Link } from 'react-router-dom';
-import { Heart, Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
+import { Logo } from '@/components/Logo';
 
 const Footer: React.FC = () => {
   return (
@@ -10,10 +11,7 @@ const Footer: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <img src="logo.png" alt="Logo" className="h-10 w-10 rounded-xl object-cover" />
-              <span className="text-xl font-bold text-gradient">Centre de Gestion Médicale</span>
-            </div>
+            <Logo className="mb-4" />
             <p className="text-sm text-muted-foreground">
               Ensemble, construisons un futur plus sain pour vous et vos proches.
             </p>

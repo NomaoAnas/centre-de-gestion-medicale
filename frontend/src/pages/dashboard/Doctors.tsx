@@ -137,7 +137,7 @@ export default function Doctors() {
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <UserCog className="h-6 w-6 text-primary" />
-              Gestion des Médecins
+              Gestion des médecins
             </h1>
             <p className="text-muted-foreground">
               {doctors.length} médecin(s) enregistré(s)
@@ -148,7 +148,7 @@ export default function Doctors() {
             <DialogTrigger asChild>
               <Button variant="hero" onClick={() => { setEditingDoctor(null); resetForm(); }}>
                 <Plus className="h-4 w-4 mr-2" />
-                Nouveau Médecin
+                Nouveau médecin
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -162,7 +162,7 @@ export default function Doctors() {
               </DialogHeader>
               
               <form onSubmit={handleSubmit} className="space-y-4 mt-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="referenceMedecin">Référence *</Label>
                     <Input
@@ -184,7 +184,7 @@ export default function Doctors() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="nom">Nom *</Label>
                     <Input
@@ -205,7 +205,7 @@ export default function Doctors() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="telephone">Téléphone *</Label>
                     <Input
@@ -248,7 +248,7 @@ export default function Doctors() {
 
                 <div className="space-y-2">
                   <Label>Jours de travail *</Label>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     {DAYS_OF_WEEK.map((day) => (
                       <div key={day} className="flex items-center space-x-2">
                         <Checkbox
@@ -299,37 +299,45 @@ export default function Doctors() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Référence</TableHead>
+                    <TableHead className="hidden lg:table-cell">Référence</TableHead>
                     <TableHead>Médecin</TableHead>
-                    <TableHead>Spécialité</TableHead>
-                    <TableHead>Contact</TableHead>
-                    <TableHead>Jours de travail</TableHead>
+                    <TableHead className="hidden sm:table-cell">Spécialité</TableHead>
+                    <TableHead className="hidden md:table-cell">Contact</TableHead>
+                    <TableHead className="hidden lg:table-cell">Jours de travail</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
+                  {filteredDoctors.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
+                        Aucun médecin ne correspond à la recherche.
+                      </TableCell>
+                    </TableRow>
+                  )}
                   {filteredDoctors.map((doctor, index) => (
                     <TableRow key={doctor.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
-                      <TableCell className="font-medium">{doctor.referenceMedecin}</TableCell>
+                      <TableCell className="hidden lg:table-cell font-medium">{doctor.referenceMedecin}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-full gradient-primary flex items-center justify-center text-primary-foreground font-medium">
+                          <div className="hidden sm:flex h-10 w-10 shrink-0 rounded-full gradient-primary items-center justify-center text-primary-foreground font-medium">
                             <Stethoscope className="h-5 w-5" />
                           </div>
                           <div>
-                            <p className="font-medium">Dr. {doctor.prenom} {doctor.nom}</p>
-                            <p className="text-sm text-muted-foreground">{doctor.num_cin}</p>
+                            <p className="font-medium">Dr {doctor.prenom} {doctor.nom}</p>
+                            <p className="text-sm text-muted-foreground">CIN {doctor.num_cin}</p>
+                            <Badge variant="medical" className="mt-1 sm:hidden">{doctor.specialite}</Badge>
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden sm:table-cell">
                         <Badge variant="medical">{doctor.specialite}</Badge>
                       </TableCell>
-                      <TableCell>
-                        <p className="text-sm">{doctor.telephone}</p>
+                      <TableCell className="hidden md:table-cell">
+                        <p className="text-sm whitespace-nowrap">{doctor.telephone}</p>
                         <p className="text-sm text-muted-foreground">{doctor.email}</p>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden lg:table-cell">
                         <div className="flex flex-wrap gap-1">
                           {doctor.jours_travail.map((jour) => (
                             <Badge key={jour} variant="secondary" className="text-xs">
@@ -340,10 +348,10 @@ export default function Doctors() {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="icon" onClick={() => handleEdit(doctor)}>
+                          <Button variant="ghost" size="icon" onClick={() => handleEdit(doctor)} aria-label="Modifier">
                             <Edit className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => handleDelete(doctor.id)}>
+                          <Button variant="ghost" size="icon" onClick={() => handleDelete(doctor.id)} aria-label="Supprimer">
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         </div>

@@ -44,7 +44,7 @@ const mainServices = [
     icon: Pill,
     title: 'Pharmacie intégrée',
     description: 'Pharmacie sur place pour un accès immédiat à vos médicaments prescrits.',
-    features: ['Médicaments disponibles', 'Conseils pharmaceutiques', 'Gratuits pour les patients' ],
+    features: ['Médicaments disponibles', 'Conseils pharmaceutiques', 'Suivi des stocks'],
   },
 ];
 
