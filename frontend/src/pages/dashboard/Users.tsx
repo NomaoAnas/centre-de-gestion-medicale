@@ -1,6 +1,6 @@
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Badge, type BadgeProps } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import {
   Table,
@@ -26,7 +26,7 @@ export default function Users() {
       u.email.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const getRoleBadgeVariant = (role: string) => {
+  const getRoleBadgeVariant = (role: string): BadgeProps['variant'] => {
     switch (role) {
       case 'director':
         return 'default';
@@ -58,7 +58,7 @@ export default function Users() {
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <UsersIcon className="h-6 w-6 text-primary" />
-            Gestion des Utilisateurs
+            Gestion des utilisateurs
           </h1>
           <p className="text-muted-foreground">
             Vue d'ensemble de tous les utilisateurs du système
@@ -66,7 +66,7 @@ export default function Users() {
         </div>
 
         {/* Role Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {roleStats.map((stat, index) => (
             <Card key={stat.role} variant="elevated" className="animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
               <CardContent className="p-4 text-center">
@@ -106,33 +106,41 @@ export default function Users() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Utilisateur</TableHead>
-                    <TableHead>Email</TableHead>
-                    <TableHead>Téléphone</TableHead>
+                    <TableHead className="hidden md:table-cell">Email</TableHead>
+                    <TableHead className="hidden lg:table-cell">Téléphone</TableHead>
                     <TableHead>Rôle</TableHead>
-                    <TableHead>Date d'inscription</TableHead>
+                    <TableHead className="hidden sm:table-cell">Date d'inscription</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
+                  {filteredUsers.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
+                        Aucun utilisateur ne correspond à la recherche.
+                      </TableCell>
+                    </TableRow>
+                  )}
                   {filteredUsers.map((user, index) => (
                     <TableRow key={user.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
                       <TableCell>
-                        <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="h-10 w-10 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium">
                             {user.prenom[0]}{user.nom[0]}
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <p className="font-medium">{user.prenom} {user.nom}</p>
+                            <p className="text-sm text-muted-foreground break-all md:hidden">{user.email}</p>
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell>{user.email}</TableCell>
-                      <TableCell>{user.telephone || '-'}</TableCell>
+                      <TableCell className="hidden md:table-cell">{user.email}</TableCell>
+                      <TableCell className="hidden lg:table-cell whitespace-nowrap">{user.telephone || '-'}</TableCell>
                       <TableCell>
-                        <Badge variant={getRoleBadgeVariant(user.role) as any}>
+                        <Badge variant={getRoleBadgeVariant(user.role)}>
                           {getRoleLabel(user.role)}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-muted-foreground">
+                      <TableCell className="hidden sm:table-cell text-muted-foreground">
                         {user.createdAt.toLocaleDateString('fr-FR')}
                       </TableCell>
                     </TableRow>

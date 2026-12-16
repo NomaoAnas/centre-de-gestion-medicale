@@ -43,6 +43,12 @@ export default function Appointments() {
   const [editingAppointment, setEditingAppointment] = useState<Appointment | null>(null);
   const { toast } = useToast();
   const { user } = useAuth();
+  const isDoctor = user?.role === 'doctor';
+
+  // Le médecin ne voit que ses propres rendez-vous ; les plus récents en premier.
+  const visibleAppointments = appointments
+    .filter((a) => !isDoctor || a.doctorId === user?.doctorId)
+    .sort((a, b) => `${b.date} ${b.heure}`.localeCompare(`${a.date} ${a.heure}`));
 
   const [formData, setFormData] = useState({
     patientId: '',
@@ -149,32 +155,36 @@ export default function Appointments() {
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <Calendar className="h-6 w-6 text-primary" />
-              Gestion des Rendez-vous
+              {isDoctor ? 'Mes rendez-vous' : 'Gestion des rendez-vous'}
             </h1>
             <p className="text-muted-foreground">
-              {appointments.length} rendez-vous au total
+              {visibleAppointments.length} rendez-vous au total
             </p>
           </div>
-          
-          {user?.role === 'receptionist' && (
-            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-              <DialogTrigger asChild>
-                <Button variant="hero" onClick={resetForm}>
-                  <Plus className="h-4 w-4 mr-2" />
-                  Nouveau Rendez-vous
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="max-w-lg">
+
+            <Dialog open={isDialogOpen} onOpenChange={(open) => (open ? setIsDialogOpen(true) : resetForm())}>
+              {user?.role === 'receptionist' && (
+                <DialogTrigger asChild>
+                  <Button variant="hero" onClick={resetForm}>
+                    <Plus className="h-4 w-4 mr-2" />
+                    Nouveau rendez-vous
+                  </Button>
+                </DialogTrigger>
+              )}
+              <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>
-                    {editingAppointment ? 'Modifier le rendez-vous' : 'Prendre un rendez-vous'}
+                    {isDoctor ? 'Notes de consultation' : editingAppointment ? 'Modifier le rendez-vous' : 'Prendre un rendez-vous'}
                   </DialogTitle>
                   <DialogDescription>
-                    Remplissez les informations du rendez-vous.
+                    {isDoctor && editingAppointment
+                      ? `${editingAppointment.patient?.prenom} ${editingAppointment.patient?.nom} · ${formatDate(editingAppointment.date)} à ${editingAppointment.heure} · ${editingAppointment.motif}`
+                      : 'Remplissez les informations du rendez-vous.'}
                   </DialogDescription>
                 </DialogHeader>
-                
+
                 <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+                  {!isDoctor && (<>
                   <div className="space-y-2">
                     <Label>Patient *</Label>
                     <Select
@@ -225,7 +235,7 @@ export default function Appointments() {
                       <SelectContent>
                         {filteredDoctors.map((doctor) => (
                           <SelectItem key={doctor.id} value={doctor.id}>
-                            Dr. {doctor.prenom} {doctor.nom} - {doctor.specialite}
+                            Dr {doctor.prenom} {doctor.nom} - {doctor.specialite}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -265,6 +275,7 @@ export default function Appointments() {
                       required
                     />
                   </div>
+                  </>)}
 
                   {editingAppointment && (
                     <div className="space-y-2">
@@ -289,7 +300,6 @@ export default function Appointments() {
                 </form>
               </DialogContent>
             </Dialog>
-          )}
         </div>
 
         {/* Table */}
@@ -299,24 +309,31 @@ export default function Appointments() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Date & Heure</TableHead>
+                    <TableHead>Date et heure</TableHead>
                     <TableHead>Patient</TableHead>
-                    <TableHead>Médecin</TableHead>
-                    <TableHead>Motif</TableHead>
-                    <TableHead>Statut</TableHead>
+                    <TableHead className="hidden md:table-cell">Médecin</TableHead>
+                    <TableHead className="hidden lg:table-cell">Motif</TableHead>
+                    <TableHead className="hidden sm:table-cell">Statut</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {appointments.map((appointment, index) => (
+                  {visibleAppointments.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
+                        Aucun rendez-vous.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                  {visibleAppointments.map((appointment, index) => (
                     <TableRow key={appointment.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
                       <TableCell>
                         <div className="flex items-center gap-2">
-                          <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                          <div className="hidden sm:flex h-10 w-10 shrink-0 rounded-xl bg-primary/10 items-center justify-center">
                             <Calendar className="h-5 w-5 text-primary" />
                           </div>
                           <div>
-                            <p className="font-medium">{formatDate(appointment.date)}</p>
+                            <p className="font-medium whitespace-nowrap">{formatDate(appointment.date)}</p>
                             <p className="text-sm text-muted-foreground flex items-center gap-1">
                               <Clock className="h-3 w-3" />
                               {appointment.heure}
@@ -326,36 +343,40 @@ export default function Appointments() {
                       </TableCell>
                       <TableCell>
                         <p className="font-medium">{appointment.patient?.prenom} {appointment.patient?.nom}</p>
-                        <p className="text-sm text-muted-foreground">{appointment.patient?.numero_cin}</p>
+                        <p className="text-sm text-muted-foreground">CIN {appointment.patient?.numero_cin}</p>
+                        <p className="text-sm text-muted-foreground md:hidden">Dr {appointment.doctor?.prenom} {appointment.doctor?.nom}</p>
+                        <div className="mt-1 sm:hidden">{getStatusBadge(appointment.status)}</div>
                       </TableCell>
-                      <TableCell>
-                        <p className="font-medium">Dr. {appointment.doctor?.prenom} {appointment.doctor?.nom}</p>
+                      <TableCell className="hidden md:table-cell">
+                        <p className="font-medium">Dr {appointment.doctor?.prenom} {appointment.doctor?.nom}</p>
                         <p className="text-sm text-muted-foreground">{appointment.doctor?.specialite}</p>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden lg:table-cell">
                         <p className="max-w-xs truncate">{appointment.motif}</p>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden sm:table-cell">
                         {getStatusBadge(appointment.status)}
                       </TableCell>
                       <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="icon" onClick={() => handleEdit(appointment)}>
+                        <div className="flex justify-end gap-1">
+                          <Button variant="ghost" size="icon" onClick={() => handleEdit(appointment)} aria-label={user?.role === 'doctor' ? 'Ajouter des notes' : 'Modifier'}>
                             <Edit className="h-4 w-4" />
                           </Button>
                           {appointment.status === 'scheduled' && (
                             <>
-                              <Button 
-                                variant="ghost" 
+                              <Button
+                                variant="ghost"
                                 size="icon"
                                 onClick={() => handleStatusChange(appointment.id, 'completed')}
+                                aria-label="Marquer comme terminé"
                               >
                                 <CheckCircle className="h-4 w-4 text-medical-success" />
                               </Button>
-                              <Button 
-                                variant="ghost" 
+                              <Button
+                                variant="ghost"
                                 size="icon"
                                 onClick={() => handleStatusChange(appointment.id, 'cancelled')}
+                                aria-label="Annuler le rendez-vous"
                               >
                                 <XCircle className="h-4 w-4 text-destructive" />
                               </Button>

@@ -105,7 +105,7 @@ export default function MedicalRecords() {
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <FileText className="h-6 w-6 text-primary" />
-              Dossiers Médicaux
+              Dossiers médicaux
             </h1>
             <p className="text-muted-foreground">
               Consultez et gérez les dossiers médicaux des patients
