@@ -34,6 +34,7 @@ import { mockAppointments, mockPatients, mockDoctors } from '@/data/mockData';
 import { Appointment, SPECIALTIES } from '@/types';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
+import { formatDate } from '@/lib/utils';
 
 export default function Appointments() {
   const [appointments, setAppointments] = useState<Appointment[]>(mockAppointments);
@@ -315,7 +316,7 @@ export default function Appointments() {
                             <Calendar className="h-5 w-5 text-primary" />
                           </div>
                           <div>
-                            <p className="font-medium">{new Date(appointment.date).toLocaleDateString('fr-FR')}</p>
+                            <p className="font-medium">{formatDate(appointment.date)}</p>
                             <p className="text-sm text-muted-foreground flex items-center gap-1">
                               <Clock className="h-3 w-3" />
                               {appointment.heure}

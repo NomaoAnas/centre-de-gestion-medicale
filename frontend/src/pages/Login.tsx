@@ -50,12 +50,12 @@ export default function Login() {
   };
 
   const demoAccounts = [
-    { email: 'reception@clinique.ma', role: 'Réceptionniste' },
-    { email: 'patient@clinique.ma', role: 'Patient' },
-    { email: 'docteur@clinique.ma', role: 'Médecin' },
-    { email: 'directeur@clinique.ma', role: 'Directeur' },
-    { email: 'pharmacien@clinique.ma', role: 'Pharmacien' },
-    { email: 'caissier@clinique.ma', role: 'Caissier' },
+    { email: 'reception@clinique.tn', role: 'Réceptionniste' },
+    { email: 'patient@clinique.tn', role: 'Patient' },
+    { email: 'docteur@clinique.tn', role: 'Médecin' },
+    { email: 'directeur@clinique.tn', role: 'Directeur' },
+    { email: 'pharmacien@clinique.tn', role: 'Pharmacien' },
+    { email: 'caissier@clinique.tn', role: 'Caissier' },
   ];
 
   return (

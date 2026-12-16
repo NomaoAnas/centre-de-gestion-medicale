@@ -32,6 +32,7 @@ import { mockPatients, mockMedicalHistory } from '@/data/mockData';
 import { MedicalHistory } from '@/types';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
+import { formatDate } from '@/lib/utils';
 
 const HISTORY_TYPES = ['Consultation', 'Examen', 'Traitement', 'Chirurgie', 'Hospitalisation'];
 
@@ -260,7 +261,7 @@ export default function MedicalRecords() {
                         <Calendar className="h-5 w-5 text-primary" />
                         <div>
                           <p className="text-sm text-muted-foreground">Date de naissance</p>
-                          <p className="font-medium">{new Date(patient.date_naissance).toLocaleDateString('fr-FR')}</p>
+                          <p className="font-medium">{formatDate(patient.date_naissance)}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/50">
@@ -299,7 +300,7 @@ export default function MedicalRecords() {
                                 <Badge variant="medical">{history.type}</Badge>
                                 <span className="font-medium">{history.titre}</span>
                                 <span className="text-sm text-muted-foreground ml-auto mr-4">
-                                  {new Date(history.date).toLocaleDateString('fr-FR')}
+                                  {formatDate(history.date)}
                                 </span>
                               </div>
                             </AccordionTrigger>

@@ -33,6 +33,7 @@ import { Plus, Receipt, Search, Edit, CheckCircle, Clock, CreditCard } from 'luc
 import { mockInvoices, mockPatients } from '@/data/mockData';
 import { Invoice } from '@/types';
 import { useToast } from '@/hooks/use-toast';
+import { formatTND, formatDate } from '@/lib/utils';
 
 export default function Invoices() {
   const [invoices, setInvoices] = useState<Invoice[]>(mockInvoices);
@@ -177,7 +178,7 @@ export default function Invoices() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="montant">Montant (MAD) *</Label>
+                  <Label htmlFor="montant">Montant (TND) *</Label>
                   <Input
                     id="montant"
                     type="number"
@@ -232,7 +233,7 @@ export default function Invoices() {
                 <Clock className="h-6 w-6 text-medical-warning" />
               </div>
               <div>
-                <p className="text-2xl font-bold">{totalPending.toLocaleString()} MAD</p>
+                <p className="text-2xl font-bold">{formatTND(totalPending)}</p>
                 <p className="text-sm text-muted-foreground">En attente</p>
               </div>
             </CardContent>
@@ -243,7 +244,7 @@ export default function Invoices() {
                 <CreditCard className="h-6 w-6 text-medical-success" />
               </div>
               <div>
-                <p className="text-2xl font-bold">{totalPaid.toLocaleString()} MAD</p>
+                <p className="text-2xl font-bold">{formatTND(totalPaid)}</p>
                 <p className="text-sm text-muted-foreground">Payées</p>
               </div>
             </CardContent>
@@ -284,7 +285,7 @@ export default function Invoices() {
                   {filteredInvoices.map((invoice, index) => (
                     <TableRow key={invoice.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
                       <TableCell>
-                        {new Date(invoice.date).toLocaleDateString('fr-FR')}
+                        {formatDate(invoice.date)}
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3">
@@ -301,7 +302,7 @@ export default function Invoices() {
                         <p className="max-w-xs truncate">{invoice.description}</p>
                       </TableCell>
                       <TableCell>
-                        <span className="text-lg font-semibold">{invoice.montant.toLocaleString()} MAD</span>
+                        <span className="text-lg font-semibold">{formatTND(invoice.montant)}</span>
                       </TableCell>
                       <TableCell>
                         {invoice.status === 'paid' ? (
