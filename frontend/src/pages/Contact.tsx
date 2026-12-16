@@ -1,200 +1,136 @@
 import { useState } from 'react';
-import { Navbar } from '@/components/layout/Navbar';
+import { Clock, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { FloatingLabelInput } from '@/components/ui/floating-label-input';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { FloatingLabelTextarea } from '@/components/ui/floating-label-textarea';
-import { Card } from '@/components/ui/card';
-import { Phone, Mail, MapPin, Clock, Send, MessageSquare, CheckCircle, ChevronDown } from 'lucide-react';
+import { Textarea } from '@/components/ui/textarea';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { PageHero, PublicLayout } from '@/components/site/PublicLayout';
 import { useToast } from '@/hooks/use-toast';
-import Footer from '@/components/layout/Footer';
-
-const contactInfo = [
-  { icon: Phone, title: 'Téléphone', value: '+216 58789685', description: 'Lun-Ven : 8h-20h, Sam : 9h-17h' },
-  { icon: Mail, title: 'Email', value: 'centremedicale@gmail.com', description: 'Réponse sous 24h' },
-  { icon: MapPin, title: 'Adresse', value: '123 Avenue Habib Bourguiba', description: 'Tunis, Tunisie' },
-  { icon: Clock, title: 'Horaires', value: 'Lun-Ven : 8h-20h', description: 'Urgences 24h/24' },
-];
+import { CONTACT } from '@/data/contact';
 
 const faqList = [
-  { question: 'Comment prendre rendez-vous ?', answer: 'Vous pouvez prendre rendez-vous via notre formulaire ou par téléphone.' },
-  { question: 'Quels documents apporter ?', answer: 'Merci d’apporter votre carte d’identité et vos anciens dossiers médicaux.' },
-  { question: 'Comment accéder à mon dossier ?', answer: 'Connectez-vous à votre compte sur notre plateforme pour consulter vos dossiers.' },
+  {
+    question: 'Comment prendre rendez-vous ?',
+    answer: 'Par téléphone ou à l’accueil du centre : la réception enregistre le rendez-vous avec le médecin de la spécialité souhaitée.',
+  },
+  {
+    question: 'Quels documents apporter à la première visite ?',
+    answer: 'Votre carte d’identité nationale et, si vous en avez, vos comptes rendus et ordonnances précédents.',
+  },
+  {
+    question: 'Comment accéder à mon dossier médical ?',
+    answer: 'Connectez-vous à votre espace patient : vous y retrouvez vos rendez-vous, votre historique médical et vos factures.',
+  },
 ];
 
+const emptyForm = { nom: '', email: '', telephone: '', sujet: '', message: '' };
+
 export default function Contact() {
-  const [formData, setFormData] = useState({ nom: '', email: '', telephone: '', sujet: '', message: '' });
+  const [formData, setFormData] = useState(emptyForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [faqOpen, setFaqOpen] = useState<number | null>(null);
   const { toast } = useToast();
+
+  const update = (field: keyof typeof emptyForm) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setFormData({ ...formData, [field]: e.target.value });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    toast({ title: 'Message envoyé !', description: 'Nous vous répondrons dans les plus brefs délais.' });
-    setFormData({ nom: '', email: '', telephone: '', sujet: '', message: '' });
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    toast({ title: 'Message envoyé', description: 'Nous vous répondrons dans les meilleurs délais.' });
+    setFormData(emptyForm);
     setIsSubmitting(false);
   };
 
-  const floatingInput = (id: string, label: string, value: string, required = false, type = 'text') => (
-    <FloatingLabelInput
-      id={id}
-      type={type}
-      label={label}
-      value={value}
-      onChange={(e) => setFormData({ ...formData, [id]: e.target.value })}
-      required={required}
-      className="mb-0"
-    />
-  );
+  const infos = [
+    { icon: Phone, label: 'Téléphone', value: CONTACT.phone, href: `tel:${CONTACT.phoneHref}` },
+    { icon: Mail, label: 'E-mail', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+    { icon: MapPin, label: 'Adresse', value: `${CONTACT.address}, ${CONTACT.city}` },
+    { icon: Clock, label: 'Horaires', value: CONTACT.hours },
+  ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
+    <PublicLayout>
+      <PageHero
+        eyebrow="Contact"
+        title="Une question ? Écrivez-nous"
+        description="Remplissez le formulaire ou utilisez les coordonnées ci-dessous. Nous répondons aux messages les jours ouvrables."
+      />
 
-      {/* Contact Form & Map */}
-      <section className="py-20 lg:py-28">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Form */}
-            <div>
-              <div className="mb-8">
-                <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-                  Envoyez-nous un message
-                </span>
-                <h2 className="text-3xl font-bold mb-4">
-                  Formulaire de <span className="text-gradient">contact</span>
-                </h2>
-                <p className="text-muted-foreground">
-                  Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais.
-                </p>
+      <section className="py-16 md:py-20">
+        <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-5">
+          {/* Formulaire */}
+          <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-border bg-card p-6 md:p-8 lg:col-span-3">
+            <h2 className="text-xl font-semibold">Envoyer un message</h2>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="nom">Nom complet *</Label>
+                <Input id="nom" value={formData.nom} onChange={update('nom')} autoComplete="name" required />
               </div>
-
-              <Card className="p-10 border border-border bg-background/80 rounded-2xl shadow-none">
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Nom & Email */}
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {floatingInput('nom', 'Nom complet *', formData.nom, true)}
-                    {floatingInput('email', 'Email *', formData.email, true, 'email')}
-                  </div>
-
-                  {/* Téléphone & Sujet */}
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {floatingInput('telephone', 'Téléphone', formData.telephone)}
-                    {floatingInput('sujet', 'Sujet *', formData.sujet, true)}
-                  </div>
-
-                  {/* Message */}
-                  <FloatingLabelTextarea
-                    id="message"
-                    label="Message *"
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    required
-                    rows={5}
-                  />
-
-                  <Button
-                    type="submit"
-                    variant="hero"
-                    size="lg"
-                    className="w-full transition-all shadow-none hover:shadow-none hover:scale-105"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? 'Envoi en cours...' : 'Envoyer le message'}
-                    {!isSubmitting && <Send className="ml-2 h-5 w-5" />}
-                  </Button>
-                </form>
-              </Card>
+              <div className="space-y-2">
+                <Label htmlFor="email">E-mail *</Label>
+                <Input id="email" type="email" value={formData.email} onChange={update('email')} autoComplete="email" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="telephone">Téléphone</Label>
+                <Input id="telephone" type="tel" value={formData.telephone} onChange={update('telephone')} autoComplete="tel" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="sujet">Sujet *</Label>
+                <Input id="sujet" value={formData.sujet} onChange={update('sujet')} required />
+              </div>
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="message">Message *</Label>
+              <Textarea id="message" rows={6} value={formData.message} onChange={update('message')} required />
+            </div>
+            <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
+              {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              {isSubmitting ? 'Envoi…' : 'Envoyer le message'}
+            </Button>
+          </form>
 
-            {/* Map & FAQ */}
-            <div className="space-y-12">
-              <div>
-                <h3 className="text-2xl font-bold mb-4">Nous trouver</h3>
-                <div className="rounded-3xl overflow-hidden h-[300px]">
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106376.72691973073!2d10.166666!3d36.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd34b1c6f6a3b3%3A0xabc123!2sTunis!5e0!3m2!1sfr!2stn!4v1702500000000!5m2!1sfr!2stn"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <h4 className="font-bold text-xl mb-4">Questions fréquentes</h4>
-                <div className="space-y-3">
-                  {faqList.map((faq, i) => (
-                    <div key={i} className="border border-muted/30 rounded-xl">
-                      <button
-                        type="button"
-                        onClick={() => setFaqOpen(faqOpen === i ? null : i)}
-                        className="flex justify-between items-center w-full p-4 text-left cursor-pointer hover:bg-muted/20 transition-colors rounded-xl"
-                      >
-                        <span>{faq.question}</span>
-                        <ChevronDown
-                          className={`h-5 w-5 transition-transform ${faqOpen === i ? 'rotate-180' : ''}`}
-                        />
-                      </button>
-                      {faqOpen === i && (
-                        <div className="px-4 pb-4 text-sm text-muted-foreground">
-                          {faq.answer}
-                        </div>
+          {/* Coordonnées et FAQ */}
+          <div className="space-y-10 lg:col-span-2">
+            <div>
+              <h2 className="mb-4 text-xl font-semibold">Coordonnées</h2>
+              <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+                {infos.map((info) => (
+                  <li key={info.label} className="flex items-start gap-4 p-4">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                      <info.icon className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm text-muted-foreground">{info.label}</p>
+                      {info.href ? (
+                        <a href={info.href} className="font-medium break-words hover:text-primary">{info.value}</a>
+                      ) : (
+                        <p className="font-medium">{info.value}</p>
                       )}
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Coordonnées de démonstration. En cas d’urgence médicale, appelez le SAMU au 190.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="mb-2 text-xl font-semibold">Questions fréquentes</h2>
+              <Accordion type="single" collapsible>
+                {faqList.map((faq) => (
+                  <AccordionItem key={faq.question} value={faq.question}>
+                    <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground">{faq.answer}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </div>
           </div>
         </div>
       </section>
-
-      {/* Urgence & Contact Infos */}
-      <section className="py-12 bg-background/50">
-        <div className="container mx-auto px-4 flex justify-center">
-          <div className="w-full max-w-5xl flex flex-col gap-8">
-            {/* Urgence */}
-            <Card className="p-8 border border-primary/30 rounded-2xl bg-background flex flex-col items-center gap-6 shadow-none">
-              <div className="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                <MessageSquare className="h-7 w-7 text-primary" />
-              </div>
-              <div className="text-center">
-                <h4 className="font-semibold mb-2 text-base">Besoin d'aide urgente ?</h4>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Notre service d'urgences est disponible 24h/24 et 7j/7. N'hésitez pas à nous appeler.
-                </p>
-                <Button variant="outline" size="sm" className="border-primary text-primary shadow-none hover:shadow-none transition-transform duration-200 hover:scale-105">
-                  <Phone className="mr-2 h-4 w-4" />
-                  Appeler maintenant
-                </Button>
-              </div>
-            </Card>
-
-            {/* Contact Infos */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {contactInfo.map((info, i) => (
-                <Card key={i} className="p-4 text-center border border-primary/30 shadow-none bg-background rounded-2xl">
-                  <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-2">
-                    <info.icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <h3 className="font-semibold mb-1 text-xs">{info.title}</h3>
-                  <p className="text-primary font-medium mb-1 text-xs">{info.value}</p>
-                  <p className="text-[10px] text-muted-foreground">{info.description}</p>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-      
-    </div>
+    </PublicLayout>
   );
 }

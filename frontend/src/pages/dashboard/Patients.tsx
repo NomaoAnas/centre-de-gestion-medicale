@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -28,7 +27,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Plus, Search, Edit, Trash2, Eye, Users } from 'lucide-react';
+import { Plus, Edit, Trash2, Eye, Users } from 'lucide-react';
+import { EmptyState, Initials, PageHeader, SearchField, TableCard } from '@/components/dashboard/PageParts';
 import { mockPatients } from '@/data/mockData';
 import { Patient, BLOOD_GROUPS } from '@/types';
 import { useToast } from '@/hooks/use-toast';
@@ -121,23 +121,14 @@ export default function Patients() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Users className="h-6 w-6 text-primary" />
-              Gestion des patients
-            </h1>
-            <p className="text-muted-foreground">
-              {patients.length} patient(s) enregistré(s)
-            </p>
-          </div>
-          
+        <PageHeader
+          title="Patients"
+          description={`${patients.length} patient(s) enregistré(s)`}
+          actions={
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button variant="hero" onClick={() => { setEditingPatient(null); resetForm(); }}>
-                <Plus className="h-4 w-4 mr-2" />
+              <Button onClick={() => { setEditingPatient(null); resetForm(); }}>
+                <Plus className="h-4 w-4" />
                 Nouveau patient
               </Button>
             </DialogTrigger>
@@ -274,33 +265,24 @@ export default function Patients() {
                   <Button type="button" variant="outline" onClick={resetForm}>
                     Annuler
                   </Button>
-                  <Button type="submit" variant="hero">
+                  <Button type="submit">
                     {editingPatient ? 'Enregistrer' : 'Ajouter'}
                   </Button>
                 </div>
               </form>
             </DialogContent>
           </Dialog>
-        </div>
+          }
+        />
 
-        {/* Search */}
-        <Card>
-          <CardContent className="p-4">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Rechercher par CIN, nom ou prénom..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
-              />
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Table */}
-        <Card variant="elevated" className="shadow-none hover:shadow-none">
-          <CardContent className="p-0">
+        <TableCard
+          toolbar={
+            <>
+              <h2 className="font-semibold">Liste des patients</h2>
+              <SearchField value={searchQuery} onChange={setSearchQuery} placeholder="Rechercher par CIN, nom ou prénom" />
+            </>
+          }
+        >
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
@@ -315,20 +297,18 @@ export default function Patients() {
                 </TableHeader>
                 <TableBody>
                   {filteredPatients.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
-                        Aucun patient ne correspond à la recherche.
+                    <TableRow className="hover:bg-transparent">
+                      <TableCell colSpan={6}>
+                        <EmptyState icon={Users} title="Aucun patient trouvé" description="Aucun patient ne correspond à la recherche." />
                       </TableCell>
                     </TableRow>
                   )}
-                  {filteredPatients.map((patient, index) => (
-                    <TableRow key={patient.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
+                  {filteredPatients.map((patient) => (
+                    <TableRow key={patient.id}>
                       <TableCell className="hidden sm:table-cell font-medium">{patient.numero_cin}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="h-8 w-8 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium text-sm">
-                            {patient.prenom[0]}{patient.nom[0]}
-                          </div>
+                          <Initials prenom={patient.prenom} nom={patient.nom} />
                           <div className="min-w-0">
                             <p className="font-medium">{patient.prenom} {patient.nom}</p>
                             <p className="text-sm text-muted-foreground break-all">{patient.email}</p>
@@ -361,8 +341,7 @@ export default function Patients() {
                 </TableBody>
               </Table>
             </div>
-          </CardContent>
-        </Card>
+        </TableCard>
 
         {/* Fiche patient (lecture) */}
         <Dialog open={viewingPatient !== null} onOpenChange={(open) => !open && setViewingPatient(null)}>
@@ -392,7 +371,6 @@ export default function Patients() {
             )}
           </DialogContent>
         </Dialog>
-      </div>
     </DashboardLayout>
   );
 }

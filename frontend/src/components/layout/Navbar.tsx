@@ -8,8 +8,8 @@ import { cn } from '@/lib/utils';
 
 const links = [
   { to: '/', label: 'Accueil' },
+  { to: '/services', label: 'Fonctionnalités' },
   { to: '/about', label: 'À propos' },
-  { to: '/services', label: 'Services' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -17,51 +17,51 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-background/80 border-b border-border transition-all">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-card/90 backdrop-blur">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link to="/" className="min-w-0" aria-label="Accueil">
-            <Logo size="sm" nameClassName="text-lg sm:text-xl" />
+            <Logo size="sm" nameClassName="text-base sm:text-lg" />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-2 lg:gap-4">
+          {/* Navigation (ordinateur) */}
+          <div className="hidden md:flex items-center gap-1">
             {links.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 end
-                className={({ isActive }) => cn('nav-link', isActive && 'text-primary')}
+                className={({ isActive }) => cn('nav-link', isActive && 'bg-muted text-foreground')}
               >
                 {link.label}
               </NavLink>
             ))}
           </div>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2">
             <ThemeToggle />
-            <Button variant="hero" className="transition-all shadow-md hover:scale-105" asChild>
-              <Link to="/login">Espace Extranet</Link>
+            <Button asChild>
+              <Link to="/login">Se connecter</Link>
             </Button>
           </div>
 
           {/* Mobile */}
           <div className="flex items-center gap-1 md:hidden">
             <ThemeToggle />
-            <button
-              className="p-2 rounded-lg hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-all"
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={isOpen}
             >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden pb-4 pt-2 border-t border-border animate-slide-up">
+          <div className="md:hidden border-t border-border pb-4 pt-2">
             <div className="flex flex-col gap-1">
               {links.map((link) => (
                 <NavLink
@@ -69,13 +69,13 @@ export function Navbar() {
                   to={link.to}
                   end
                   onClick={() => setIsOpen(false)}
-                  className={({ isActive }) => cn('nav-link-mobile', isActive && 'text-primary bg-muted/60')}
+                  className={({ isActive }) => cn('nav-link-mobile', isActive && 'bg-muted')}
                 >
                   {link.label}
                 </NavLink>
               ))}
-              <Button variant="hero" className="mt-2" asChild>
-                <Link to="/login" onClick={() => setIsOpen(false)}>Espace Extranet</Link>
+              <Button className="mt-2" asChild>
+                <Link to="/login" onClick={() => setIsOpen(false)}>Se connecter</Link>
               </Button>
             </div>
           </div>

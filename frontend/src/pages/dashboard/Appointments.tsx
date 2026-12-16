@@ -149,7 +149,7 @@ export default function Appointments() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -165,8 +165,8 @@ export default function Appointments() {
             <Dialog open={isDialogOpen} onOpenChange={(open) => (open ? setIsDialogOpen(true) : resetForm())}>
               {user?.role === 'receptionist' && (
                 <DialogTrigger asChild>
-                  <Button variant="hero" onClick={resetForm}>
-                    <Plus className="h-4 w-4 mr-2" />
+                  <Button onClick={resetForm}>
+                    <Plus className="h-4 w-4" />
                     Nouveau rendez-vous
                   </Button>
                 </DialogTrigger>
@@ -293,7 +293,7 @@ export default function Appointments() {
                     <Button type="button" variant="outline" onClick={resetForm}>
                       Annuler
                     </Button>
-                    <Button type="submit" variant="hero">
+                    <Button type="submit">
                       {editingAppointment ? 'Enregistrer' : 'Créer'}
                     </Button>
                   </div>
@@ -325,8 +325,8 @@ export default function Appointments() {
                       </TableCell>
                     </TableRow>
                   )}
-                  {visibleAppointments.map((appointment, index) => (
-                    <TableRow key={appointment.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
+                  {visibleAppointments.map((appointment) => (
+                    <TableRow key={appointment.id}>
                       <TableCell>
                         <div className="flex items-center gap-2">
                           <div className="hidden sm:flex h-10 w-10 shrink-0 rounded-xl bg-primary/10 items-center justify-center">

@@ -131,7 +131,7 @@ export default function Doctors() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -146,8 +146,8 @@ export default function Doctors() {
           
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button variant="hero" onClick={() => { setEditingDoctor(null); resetForm(); }}>
-                <Plus className="h-4 w-4 mr-2" />
+              <Button onClick={() => { setEditingDoctor(null); resetForm(); }}>
+                <Plus className="h-4 w-4" />
                 Nouveau médecin
               </Button>
             </DialogTrigger>
@@ -268,7 +268,7 @@ export default function Doctors() {
                   <Button type="button" variant="outline" onClick={resetForm}>
                     Annuler
                   </Button>
-                  <Button type="submit" variant="hero">
+                  <Button type="submit">
                     {editingDoctor ? 'Enregistrer' : 'Ajouter'}
                   </Button>
                 </div>
@@ -315,8 +315,8 @@ export default function Doctors() {
                       </TableCell>
                     </TableRow>
                   )}
-                  {filteredDoctors.map((doctor, index) => (
-                    <TableRow key={doctor.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
+                  {filteredDoctors.map((doctor) => (
+                    <TableRow key={doctor.id}>
                       <TableCell className="hidden lg:table-cell font-medium">{doctor.referenceMedecin}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3">

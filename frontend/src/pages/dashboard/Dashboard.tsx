@@ -1,21 +1,22 @@
-import type { ElementType } from 'react';
+import type { ElementType, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
-  Users,
+  AlertTriangle,
+  ArrowRight,
   Calendar,
+  CheckCircle2,
+  Clock,
   FileText,
+  Info,
   Pill,
   Receipt,
+  Stethoscope,
   TrendingUp,
-  Clock,
-  CheckCircle2,
-  AlertCircle,
-  Info,
-  UserCog,
+  Users,
+  Wallet,
 } from 'lucide-react';
 import {
   mockPatients,
@@ -26,19 +27,10 @@ import {
   mockMedicalHistory,
   isoDate,
 } from '@/data/mockData';
-import { formatDate, formatTND } from '@/lib/utils';
+import { cn, formatDate, formatTND } from '@/lib/utils';
 import { Appointment } from '@/types';
-
-type Tone = 'blue' | 'green' | 'orange' | 'teal' | 'purple' | 'red';
-
-const toneClasses: Record<Tone, string> = {
-  blue: 'text-blue-600 bg-blue-100 dark:text-blue-300 dark:bg-blue-500/15',
-  green: 'text-green-600 bg-green-100 dark:text-green-300 dark:bg-green-500/15',
-  orange: 'text-orange-600 bg-orange-100 dark:text-orange-300 dark:bg-orange-500/15',
-  teal: 'text-teal-600 bg-teal-100 dark:text-teal-300 dark:bg-teal-500/15',
-  purple: 'text-purple-600 bg-purple-100 dark:text-purple-300 dark:bg-purple-500/15',
-  red: 'text-red-600 bg-red-100 dark:text-red-300 dark:bg-red-500/15',
-};
+import { EmptyState, Initials, PageHeader, SectionCard, StatCard, type Tone } from '@/components/dashboard/PageParts';
+import { AppointmentStatusBadge } from '@/components/dashboard/StatusBadges';
 
 interface Stat {
   label: string;
@@ -66,6 +58,7 @@ export default function Dashboard() {
   const upcomingAppointments = visibleAppointments
     .filter((a) => a.status === 'scheduled' && a.date >= today)
     .sort(byDateTime);
+  const completedCount = visibleAppointments.filter((a) => a.status === 'completed').length;
 
   const pendingInvoices = mockInvoices.filter((i) => i.status === 'pending');
   const paidInvoices = mockInvoices.filter((i) => i.status === 'paid');
@@ -77,45 +70,45 @@ export default function Dashboard() {
         return [
           { label: 'Patients enregistrés', value: mockPatients.length, icon: Users, tone: 'blue' },
           { label: "RDV aujourd'hui", value: todayAppointments.length, icon: Calendar, tone: 'green' },
-          { label: 'RDV à venir', value: upcomingAppointments.length, icon: Clock, tone: 'orange' },
-          { label: 'RDV terminés', value: visibleAppointments.filter((a) => a.status === 'completed').length, icon: CheckCircle2, tone: 'teal' },
+          { label: 'RDV à venir', value: upcomingAppointments.length, icon: Clock, tone: 'amber' },
+          { label: 'RDV terminés', value: completedCount, icon: CheckCircle2, tone: 'slate' },
         ];
       case 'patient': {
         const myInvoices = mockInvoices.filter((i) => i.patientId === user.patientId);
         return [
           { label: 'RDV à venir', value: upcomingAppointments.length, icon: Calendar, tone: 'blue' },
-          { label: 'Consultations passées', value: visibleAppointments.filter((a) => a.status === 'completed').length, icon: CheckCircle2, tone: 'green' },
-          { label: 'Entrées du dossier', value: mockMedicalHistory.filter((h) => h.patientId === user.patientId).length, icon: FileText, tone: 'purple' },
-          { label: 'Factures à régler', value: myInvoices.filter((i) => i.status === 'pending').length, icon: Receipt, tone: 'orange' },
+          { label: 'Consultations passées', value: completedCount, icon: CheckCircle2, tone: 'green' },
+          { label: 'Entrées du dossier', value: mockMedicalHistory.filter((h) => h.patientId === user.patientId).length, icon: FileText, tone: 'slate' },
+          { label: 'Factures à régler', value: myInvoices.filter((i) => i.status === 'pending').length, icon: Receipt, tone: 'amber' },
         ];
       }
       case 'doctor':
         return [
           { label: 'Mes patients', value: new Set(visibleAppointments.map((a) => a.patientId)).size, icon: Users, tone: 'blue' },
           { label: "RDV aujourd'hui", value: todayAppointments.length, icon: Calendar, tone: 'green' },
-          { label: 'RDV à venir', value: upcomingAppointments.length, icon: Clock, tone: 'orange' },
-          { label: 'Consultations terminées', value: visibleAppointments.filter((a) => a.status === 'completed').length, icon: CheckCircle2, tone: 'teal' },
+          { label: 'RDV à venir', value: upcomingAppointments.length, icon: Clock, tone: 'amber' },
+          { label: 'Consultations terminées', value: completedCount, icon: CheckCircle2, tone: 'slate' },
         ];
       case 'director':
         return [
-          { label: 'Médecins', value: mockDoctors.length, icon: UserCog, tone: 'blue' },
+          { label: 'Médecins', value: mockDoctors.length, icon: Stethoscope, tone: 'blue' },
           { label: 'Patients', value: mockPatients.length, icon: Users, tone: 'green' },
-          { label: 'Rendez-vous', value: mockAppointments.length, icon: Calendar, tone: 'purple' },
-          { label: 'Encaissé', value: formatTND(sum(paidInvoices.map((i) => i.montant))), icon: TrendingUp, tone: 'teal' },
+          { label: 'Rendez-vous', value: mockAppointments.length, icon: Calendar, tone: 'slate' },
+          { label: 'Encaissé', value: formatTND(sum(paidInvoices.map((i) => i.montant))), icon: TrendingUp, tone: 'green' },
         ];
       case 'pharmacist':
         return [
           { label: 'Médicaments', value: mockMedications.length, icon: Pill, tone: 'blue' },
-          { label: 'Stock faible', value: lowStockMeds.length, icon: AlertCircle, tone: 'red' },
+          { label: 'Stock faible', value: lowStockMeds.length, icon: AlertTriangle, tone: 'amber' },
           { label: 'Unités en stock', value: sum(mockMedications.map((m) => m.quantite)), icon: CheckCircle2, tone: 'green' },
-          { label: 'Ruptures', value: mockMedications.filter((m) => m.quantite === 0).length, icon: Clock, tone: 'orange' },
+          { label: 'Ruptures', value: mockMedications.filter((m) => m.quantite === 0).length, icon: AlertTriangle, tone: 'red' },
         ];
       case 'cashier':
         return [
           { label: 'Factures', value: mockInvoices.length, icon: Receipt, tone: 'blue' },
-          { label: 'En attente', value: pendingInvoices.length, icon: Clock, tone: 'orange' },
-          { label: 'Encaissé', value: formatTND(sum(paidInvoices.map((i) => i.montant))), icon: CheckCircle2, tone: 'green' },
-          { label: 'Reste à encaisser', value: formatTND(sum(pendingInvoices.map((i) => i.montant))), icon: TrendingUp, tone: 'teal' },
+          { label: 'En attente', value: pendingInvoices.length, icon: Clock, tone: 'amber' },
+          { label: 'Encaissé', value: formatTND(sum(paidInvoices.map((i) => i.montant))), icon: Wallet, tone: 'green' },
+          { label: 'Reste à encaisser', value: formatTND(sum(pendingInvoices.map((i) => i.montant))), icon: TrendingUp, tone: 'slate' },
         ];
       default:
         return [];
@@ -125,43 +118,49 @@ export default function Dashboard() {
   const stats = getStatsForRole();
   const showStockAlert = (user?.role === 'pharmacist' || user?.role === 'director') && lowStockMeds.length > 0;
   const showInvoiceAlert = (user?.role === 'cashier' || user?.role === 'director') && pendingInvoices.length > 0;
+  const nextAppointment =
+    user?.role !== 'pharmacist' && user?.role !== 'cashier' ? upcomingAppointments[0] : undefined;
 
   const renderMainList = () => {
     if (user?.role === 'pharmacist') {
       return (
-        <ListCard title="Médicaments en stock faible" icon={Pill} link={{ to: '/dashboard/pharmacy', label: 'Gérer le stock' }}>
+        <SectionCard title="Médicaments en stock faible" icon={Pill} action={<MoreLink to="/dashboard/pharmacy" label="Gérer le stock" />}>
           {lowStockMeds.length === 0 ? (
-            <EmptyState text="Aucun médicament en stock faible." />
+            <EmptyState icon={CheckCircle2} title="Aucun médicament en stock faible" />
           ) : (
-            lowStockMeds.map((m) => (
-              <Row key={m.id} initials={<Pill className="h-4 w-4" />} title={m.nomMedicament} subtitle={m.referenceMedicament}>
-                <p className="font-medium">{m.quantite} unités</p>
-                <Badge variant={m.quantite === 0 ? 'destructive' : 'warning'}>{m.quantite === 0 ? 'Rupture' : 'Stock faible'}</Badge>
-              </Row>
-            ))
+            <ul className="divide-y divide-border">
+              {lowStockMeds.map((m) => (
+                <Row key={m.id} lead={<IconDot icon={Pill} />} title={m.nomMedicament} subtitle={m.referenceMedicament}>
+                  <p className="text-sm font-medium tabular-nums">{m.quantite} unités</p>
+                  <Badge variant={m.quantite === 0 ? 'destructive' : 'warning'}>{m.quantite === 0 ? 'Rupture' : 'Stock faible'}</Badge>
+                </Row>
+              ))}
+            </ul>
           )}
-        </ListCard>
+        </SectionCard>
       );
     }
     if (user?.role === 'cashier') {
       return (
-        <ListCard title="Factures en attente" icon={Receipt} link={{ to: '/dashboard/invoices', label: 'Voir la facturation' }}>
+        <SectionCard title="Factures en attente" icon={Receipt} action={<MoreLink to="/dashboard/invoices" label="Voir la facturation" />}>
           {pendingInvoices.length === 0 ? (
-            <EmptyState text="Toutes les factures sont réglées." />
+            <EmptyState icon={CheckCircle2} title="Toutes les factures sont réglées" />
           ) : (
-            pendingInvoices.map((i) => (
-              <Row
-                key={i.id}
-                initials={`${i.patient?.prenom[0] ?? ''}${i.patient?.nom[0] ?? ''}`}
-                title={`${i.patient?.prenom} ${i.patient?.nom}`}
-                subtitle={i.description}
-              >
-                <p className="font-medium whitespace-nowrap">{formatTND(i.montant)}</p>
-                <p className="text-xs text-muted-foreground">{formatDate(i.date)}</p>
-              </Row>
-            ))
+            <ul className="divide-y divide-border">
+              {pendingInvoices.map((i) => (
+                <Row
+                  key={i.id}
+                  lead={<Initials prenom={i.patient?.prenom} nom={i.patient?.nom} />}
+                  title={`${i.patient?.prenom} ${i.patient?.nom}`}
+                  subtitle={i.description}
+                >
+                  <p className="whitespace-nowrap text-sm font-medium tabular-nums">{formatTND(i.montant)}</p>
+                  <p className="text-xs text-muted-foreground">{formatDate(i.date)}</p>
+                </Row>
+              ))}
+            </ul>
           )}
-        </ListCard>
+        </SectionCard>
       );
     }
 
@@ -173,190 +172,134 @@ export default function Dashboard() {
         ? undefined
         : { to: '/dashboard/appointments', label: 'Tous les rendez-vous' };
     return (
-      <ListCard title={isPatient ? 'Mes prochains rendez-vous' : "Rendez-vous d'aujourd'hui"} icon={Calendar} link={link}>
+      <SectionCard
+        title={isPatient ? 'Mes prochains rendez-vous' : "Rendez-vous d'aujourd'hui"}
+        icon={Calendar}
+        action={link && <MoreLink {...link} />}
+      >
         {list.length === 0 ? (
-          <EmptyState text={isPatient ? 'Aucun rendez-vous à venir.' : "Aucun rendez-vous aujourd'hui."} />
+          <EmptyState icon={Calendar} title={isPatient ? 'Aucun rendez-vous à venir' : "Aucun rendez-vous aujourd'hui"} />
         ) : (
-          list.map((a) => (
-            <Row
-              key={a.id}
-              initials={
-                isPatient
-                  ? <Calendar className="h-4 w-4" />
-                  : `${a.patient?.prenom[0] ?? ''}${a.patient?.nom[0] ?? ''}`
-              }
-              title={isPatient ? `Dr ${a.doctor?.prenom} ${a.doctor?.nom}` : `${a.patient?.prenom} ${a.patient?.nom}`}
-              subtitle={a.motif}
-            >
-              <p className="font-medium whitespace-nowrap">{isPatient ? `${formatDate(a.date)} · ${a.heure}` : a.heure}</p>
-              <Badge variant={a.status === 'completed' ? 'success' : a.status === 'cancelled' ? 'destructive' : 'info'}>
-                {a.status === 'completed' ? 'Terminé' : a.status === 'cancelled' ? 'Annulé' : 'Prévu'}
-              </Badge>
-            </Row>
-          ))
+          <ul className="divide-y divide-border">
+            {list.map((a) => (
+              <Row
+                key={a.id}
+                lead={
+                  isPatient ? <IconDot icon={Stethoscope} /> : <Initials prenom={a.patient?.prenom} nom={a.patient?.nom} />
+                }
+                title={isPatient ? `Dr ${a.doctor?.prenom} ${a.doctor?.nom}` : `${a.patient?.prenom} ${a.patient?.nom}`}
+                subtitle={a.motif}
+              >
+                <p className="whitespace-nowrap text-sm font-medium tabular-nums">
+                  {isPatient ? `${formatDate(a.date)} · ${a.heure}` : a.heure}
+                </p>
+                <AppointmentStatusBadge status={a.status} />
+              </Row>
+            ))}
+          </ul>
         )}
-      </ListCard>
+      </SectionCard>
     );
   };
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
-        {/* Header */}
-        <div>
-          <h1 className="text-2xl font-bold">Tableau de bord</h1>
-          <p className="text-muted-foreground">
-            Espace {getRoleLabel(user?.role || 'patient').toLowerCase()} · vue d'ensemble
-          </p>
-        </div>
+      <PageHeader
+        title={`Bonjour ${user?.prenom ?? ''}`}
+        description={`Espace ${getRoleLabel(user?.role || 'patient').toLowerCase()} · vue d'ensemble de la journée`}
+      />
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {stats.map((stat, index) => (
-            <Card key={stat.label} variant="elevated" className="animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
-              <CardContent className="p-4 sm:p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-sm text-muted-foreground">{stat.label}</p>
-                    <p className="text-xl sm:text-2xl font-bold mt-1 whitespace-nowrap">{stat.value}</p>
-                  </div>
-                  <div className={`hidden sm:flex h-12 w-12 shrink-0 rounded-xl ${toneClasses[stat.tone]} items-center justify-center`}>
-                    <stat.icon className="h-6 w-6" />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <StatCard key={stat.label} label={stat.label} value={stat.value} icon={stat.icon} tone={stat.tone} />
+        ))}
+      </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
-          {renderMainList()}
+      <div className="grid gap-6 lg:grid-cols-5">
+        <div className="lg:col-span-3">{renderMainList()}</div>
 
-          {/* Alertes */}
-          <Card variant="elevated">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <AlertCircle className="h-5 w-5 text-medical-warning" />
-                Alertes et informations
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {showStockAlert && (
-                <Alert tone="warning" icon={Pill} title="Stock faible">
-                  {lowStockMeds.length} médicament(s) sous le seuil de {LOW_STOCK} unités
-                </Alert>
-              )}
-              {showInvoiceAlert && (
-                <Alert tone="secondary" icon={Receipt} title="Factures en attente">
-                  {pendingInvoices.length} facture(s) non réglée(s)
-                </Alert>
-              )}
-              {upcomingAppointments.length > 0 && user?.role !== 'pharmacist' && user?.role !== 'cashier' && (
-                <Alert tone="success" icon={Calendar} title="Prochain rendez-vous">
-                  {formatDate(upcomingAppointments[0].date)} à {upcomingAppointments[0].heure} · {upcomingAppointments[0].motif}
-                </Alert>
-              )}
-              <Alert tone="secondary" icon={Info} title="Mode démonstration">
-                Les données affichées sont fictives et les modifications ne sont pas enregistrées.
-              </Alert>
-            </CardContent>
-          </Card>
-        </div>
+        <SectionCard title="À retenir" icon={Info} className="lg:col-span-2">
+          <div className="space-y-3 p-5">
+            {showStockAlert && (
+              <Notice tone="amber" icon={Pill} title="Stock faible">
+                {lowStockMeds.length} médicament(s) sous le seuil de {LOW_STOCK} unités.
+              </Notice>
+            )}
+            {showInvoiceAlert && (
+              <Notice tone="amber" icon={Receipt} title="Factures en attente">
+                {pendingInvoices.length} facture(s) non réglée(s).
+              </Notice>
+            )}
+            {nextAppointment && (
+              <Notice tone="blue" icon={Calendar} title="Prochain rendez-vous">
+                {formatDate(nextAppointment.date)} à {nextAppointment.heure} · {nextAppointment.motif}
+              </Notice>
+            )}
+            <Notice tone="slate" icon={Info} title="Mode démonstration">
+              Les données affichées sont fictives et les modifications ne sont pas enregistrées.
+            </Notice>
+          </div>
+        </SectionCard>
       </div>
     </DashboardLayout>
   );
 }
 
-function ListCard({
-  title,
-  icon: Icon,
-  link,
-  children,
-}: {
-  title: string;
-  icon: ElementType;
-  link?: { to: string; label: string };
-  children: React.ReactNode;
-}) {
+function MoreLink({ to, label }: { to: string; label: string }) {
   return (
-    <Card variant="elevated">
-      <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0">
-        <CardTitle className="flex items-center gap-2">
-          <Icon className="h-5 w-5 text-primary" />
-          {title}
-        </CardTitle>
-        {link && (
-          <Link to={link.to} className="text-sm font-medium text-primary hover:underline whitespace-nowrap">
-            {link.label}
-          </Link>
-        )}
-      </CardHeader>
-      <CardContent>{children}</CardContent>
-    </Card>
+    <Link to={to} className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-primary hover:underline">
+      {label}
+      <ArrowRight className="h-3.5 w-3.5" />
+    </Link>
   );
 }
 
-function Row({
-  initials,
-  title,
-  subtitle,
-  children,
-}: {
-  initials: React.ReactNode;
-  title: string;
-  subtitle: string;
-  children: React.ReactNode;
-}) {
+function IconDot({ icon: Icon }: { icon: ElementType }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-3 border-b last:border-0">
-      <div className="flex items-center gap-3 min-w-0">
-        <div className="h-10 w-10 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold">
-          {initials}
-        </div>
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+      <Icon className="h-4 w-4" />
+    </div>
+  );
+}
+
+function Row({ lead, title, subtitle, children }: { lead: ReactNode; title: string; subtitle: string; children: ReactNode }) {
+  return (
+    <li className="flex items-center justify-between gap-3 px-5 py-3">
+      <div className="flex min-w-0 items-center gap-3">
+        {lead}
         <div className="min-w-0">
-          <p className="font-medium truncate">{title}</p>
-          <p className="text-sm text-muted-foreground truncate">{subtitle}</p>
+          <p className="truncate font-medium">{title}</p>
+          <p className="truncate text-sm text-muted-foreground">{subtitle}</p>
         </div>
       </div>
-      <div className="text-right shrink-0 space-y-1">{children}</div>
-    </div>
+      <div className="shrink-0 space-y-1 text-right">{children}</div>
+    </li>
   );
 }
 
-function EmptyState({ text }: { text: string }) {
-  return (
-    <div className="py-10 text-center text-muted-foreground">
-      <CheckCircle2 className="h-10 w-10 mx-auto mb-3 opacity-50" />
-      <p>{text}</p>
-    </div>
-  );
-}
-
-const alertTones = {
-  warning: 'bg-medical-warning-light border-medical-warning/30 text-amber-700 dark:text-medical-warning',
-  secondary: 'bg-medical-secondary-light border-medical-secondary/30 text-blue-700 dark:text-medical-secondary',
-  success: 'bg-medical-success-light border-medical-success/30 text-green-700 dark:text-medical-success',
+const noticeTones: Record<'amber' | 'blue' | 'slate', string> = {
+  amber: 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300',
+  blue: 'border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300',
+  slate: 'border-border bg-muted/50 text-foreground',
 };
 
-function Alert({
+function Notice({
   tone,
   icon: Icon,
   title,
   children,
 }: {
-  tone: keyof typeof alertTones;
+  tone: keyof typeof noticeTones;
   icon: ElementType;
   title: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
-    <div className={`p-4 rounded-xl border animate-slide-up ${alertTones[tone]}`}>
-      <div className="flex items-start gap-3">
-        <Icon className="h-5 w-5 mt-0.5 shrink-0" />
-        <div>
-          <p className="font-medium">{title}</p>
-          <p className="text-sm text-foreground/75">{children}</p>
-        </div>
+    <div className={cn('flex items-start gap-3 rounded-lg border p-3', noticeTones[tone])}>
+      <Icon className="mt-0.5 h-4 w-4 shrink-0" />
+      <div className="min-w-0">
+        <p className="text-sm font-medium">{title}</p>
+        <p className="text-sm text-foreground/75">{children}</p>
       </div>
     </div>
   );
