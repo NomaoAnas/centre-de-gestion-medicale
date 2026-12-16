@@ -60,9 +60,7 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <div className="min-h-screen bg-background flex flex-col">
-        <Navbar />
-        <main className="flex-1 flex items-center justify-center mt-12">
+        <main className="flex-1 flex items-center justify-center mt-12 px-4">
           <div className="flex w-full max-w-5xl items-stretch justify-center gap-0 py-8">
             {/* Conteneur fusionné avec bordure arrondie */}
             <div className="flex flex-col lg:flex-row w-full border border-border bg-background rounded-2xl shadow-none overflow-hidden">
@@ -150,8 +148,6 @@ export default function Login() {
             </div>
           </div>
         </main>
-      
-      </div>
-        </div>
+    </div>
   );
 }
