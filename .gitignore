@@ -1,0 +1,24 @@
+# Dépendances et fichiers générés
+node_modules/
+target/
+bin/
+obj/
+dist/
+*.class
+*.jar
+*.war
+
+# Configuration locale et secrets
+.env
+.env.*
+!.env.example
+appsettings.Development.local.json
+
+# IDE
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+.DS_Store

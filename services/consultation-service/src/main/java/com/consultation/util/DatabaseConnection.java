@@ -6,11 +6,16 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
     
-    // Chaîne de connexion mise à jour selon ta configuration
-    private static final String URL = "jdbc:mysql://localhost:3306/consultation_db?useSSL=false&serverTimezone=UTC";
-    private static final String USER = "root";
-    private static final String PASSWORD = "REDACTED";
+    // Connexion configurable par variables d'environnement (valeurs par défaut pour le poste local)
+    private static final String URL = env("DB_URL", "jdbc:mysql://localhost:3306/consultation_db?useSSL=false&serverTimezone=UTC");
+    private static final String USER = env("DB_USER", "root");
+    private static final String PASSWORD = env("DB_PASSWORD", "");
     private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
+
+    private static String env(String nom, String defaut) {
+        String valeur = System.getenv(nom);
+        return valeur != null ? valeur : defaut;
+    }
 
     // Chargement du driver MySQL
     static {
