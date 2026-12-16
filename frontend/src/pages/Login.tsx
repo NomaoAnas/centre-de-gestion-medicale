@@ -4,7 +4,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { FloatingLabelInput } from '@/components/ui/floating-label-input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Heart, ArrowLeft, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Logo, APP_NAME } from '@/components/Logo';
 import { useToast } from '@/hooks/use-toast';
 import { Navbar } from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -77,11 +78,9 @@ export default function Login() {
               <div className="flex flex-col items-center justify-center px-6 py-10 lg:w-1/2">
                 
                 <Card variant="elevated" className="animate-scale-in bg-background shadow-none hover:shadow-none w-full border-0">
-                  <div className="flex flex-col items-center gap-3 mb-6 mt-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm overflow-hidden">
-                      <img src="/logo.png" alt="Logo" className="h-10 w-10 object-cover rounded-lg" />
-                    </div>
-                    <span className="text-2xl font-bold text-gradient">Centre de Gestion Médicale</span>
+                  <div className="flex flex-col items-center gap-3 mb-6 mt-4 text-center">
+                    <Logo size="lg" withName={false} />
+                    <span className="text-2xl font-bold text-gradient">{APP_NAME}</span>
                   </div>
                   <CardHeader className="space-y-1">
                     <CardTitle className="text-2xl font-bold">Connectez-Vous</CardTitle>

@@ -2,9 +2,7 @@ import { ReactNode, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import {
-  Heart,
   LayoutDashboard,
   Users,
   Calendar,
@@ -19,6 +17,7 @@ import {
 import { cn } from '@/lib/utils';
 import { UserRole } from '@/types';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { Logo } from '@/components/Logo';
 
 interface NavItem {
   label: string;
@@ -69,15 +68,9 @@ function DashboardLayout({ children }: { children: ReactNode }) {
       >
         <div className="flex flex-col h-full">
           {/* Logo */}
-          <div className="flex items-center gap-3 p-6 border-b border-border">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl gradient-primary shadow-glow">
-              <Heart className="h-5 w-5 text-primary-foreground" />
-            </div>
-            <div>
-              <span className="text-lg font-bold text-gradient">MediCare</span>
-              <Badge variant="medical" className="ml-2 text-xs">Pro</Badge>
-            </div>
-          </div>
+          <Link to="/" className="flex items-center p-6 border-b border-border" aria-label="Retour au site">
+            <Logo nameClassName="text-lg" />
+          </Link>
 
           {/* User info */}
           {user && (

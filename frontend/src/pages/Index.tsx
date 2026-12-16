@@ -178,7 +178,7 @@ export default function Index() {
               </h1>
               
               <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl animate-slide-up" style={{ animationDelay: '0.1s' }}>
-                Bienvenue à MediCare, votre centre de gestion médicale moderne. 
+                Bienvenue au Centre de Gestion Médicale. 
                 Une équipe de professionnels dévoués pour prendre soin de vous et votre famille.
               </p>
               
@@ -202,7 +202,7 @@ export default function Index() {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl">
                   <img 
                     src={heroImage} 
-                    alt="Équipe médicale MediCare" 
+                    alt="Équipe médicale" 
                     className="w-full object-cover max-h-64 md:max-h-80 lg:max-h-96"
                   />
                 </div>
