@@ -99,13 +99,11 @@ export default function MedicalRecords() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <FileText className="h-6 w-6 text-primary" />
-              Dossiers médicaux
+            <h1 className="text-[26px] leading-tight">Dossiers médicaux
             </h1>
             <p className="text-muted-foreground">
               Consultez et gérez les dossiers médicaux des patients
@@ -137,23 +135,23 @@ export default function MedicalRecords() {
                   <button
                     key={p.id}
                     onClick={() => setSelectedPatient(p.id)}
-                    className={`w-full p-3 rounded-xl text-left transition-all ${
+                    className={`w-full p-3 rounded-md text-left transition-all ${
                       selectedPatient === p.id
-                        ? 'bg-primary text-primary-foreground'
+                        ? 'bg-info-soft shadow-[inset_3px_0_0_hsl(var(--zone-b))]'
                         : 'hover:bg-muted'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div className={`h-10 w-10 rounded-full flex items-center justify-center font-medium ${
                         selectedPatient === p.id
-                          ? 'bg-primary-foreground/20 text-primary-foreground'
-                          : 'bg-primary/10 text-primary'
+                          ? 'bg-card text-foreground'
+                          : 'bg-muted text-foreground'
                       }`}>
                         {p.prenom[0]}{p.nom[0]}
                       </div>
                       <div>
-                        <p className="font-medium">{p.prenom} {p.nom}</p>
-                        <p className={`text-sm ${selectedPatient === p.id ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
+                        <p className="font-bold">{p.prenom} {p.nom}</p>
+                        <p className={`text-sm ${'text-muted-foreground'}`}>
                           {p.numero_cin}
                         </p>
                       </div>
@@ -255,32 +253,32 @@ export default function MedicalRecords() {
                   </CardHeader>
                   <CardContent>
                     <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/50">
+                      <div className="flex items-center gap-3 p-3 rounded-md bg-muted/50">
                         <User className="h-5 w-5 text-primary" />
                         <div>
                           <p className="text-sm text-muted-foreground">Sexe</p>
-                          <p className="font-medium">{patient.sexe === 'M' ? 'Masculin' : 'Féminin'}</p>
+                          <p className="font-bold">{patient.sexe === 'M' ? 'Masculin' : 'Féminin'}</p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/50">
+                      <div className="flex items-center gap-3 p-3 rounded-md bg-muted/50">
                         <Calendar className="h-5 w-5 text-primary" />
                         <div>
                           <p className="text-sm text-muted-foreground">Date de naissance</p>
-                          <p className="font-medium">{formatDate(patient.date_naissance)}</p>
+                          <p className="font-bold">{formatDate(patient.date_naissance)}</p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/50">
+                      <div className="flex items-center gap-3 p-3 rounded-md bg-muted/50">
                         <Droplet className="h-5 w-5 text-red-500" />
                         <div>
                           <p className="text-sm text-muted-foreground">Groupe sanguin</p>
-                          <p className="font-medium">{patient.groupe_sanguin || 'Non renseigné'}</p>
+                          <p className="font-bold">{patient.groupe_sanguin || 'Non renseigné'}</p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/50">
+                      <div className="flex items-center gap-3 p-3 rounded-md bg-muted/50">
                         <Phone className="h-5 w-5 text-primary" />
                         <div>
                           <p className="text-sm text-muted-foreground">Téléphone</p>
-                          <p className="font-medium">{patient.telephone}</p>
+                          <p className="font-bold">{patient.telephone}</p>
                         </div>
                       </div>
                     </div>
@@ -303,7 +301,7 @@ export default function MedicalRecords() {
                             <AccordionTrigger className="hover:no-underline">
                               <div className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-1 text-left">
                                 <Badge variant="medical">{history.type}</Badge>
-                                <span className="font-medium">{history.titre}</span>
+                                <span className="font-bold">{history.titre}</span>
                                 <span className="text-sm text-muted-foreground sm:ml-auto mr-4">
                                   {formatDate(history.date)}
                                 </span>

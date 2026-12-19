@@ -131,13 +131,11 @@ export default function Doctors() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <UserCog className="h-6 w-6 text-primary" />
-              Gestion des médecins
+            <h1 className="text-[26px] leading-tight">Gestion des médecins
             </h1>
             <p className="text-muted-foreground">
               {doctors.length} médecin(s) enregistré(s)
@@ -278,9 +276,7 @@ export default function Doctors() {
         </div>
 
         {/* Search */}
-        <Card>
-          <CardContent className="p-4">
-            <div className="relative">
+        <div className="max-w-md"><div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Rechercher par nom ou spécialité..."
@@ -288,12 +284,10 @@ export default function Doctors() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
               />
-            </div>
-          </CardContent>
-        </Card>
+            </div></div>
 
         {/* Table */}
-        <Card variant="elevated" className="shadow-none hover:shadow-none">
+        <Card >
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <Table>
@@ -320,11 +314,11 @@ export default function Doctors() {
                       <TableCell className="hidden lg:table-cell font-medium">{doctor.referenceMedecin}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <div className="hidden sm:flex h-10 w-10 shrink-0 rounded-full gradient-primary items-center justify-center text-primary-foreground font-medium">
+                          <div className="hidden sm:flex h-10 w-10 shrink-0 rounded-full bg-muted items-center justify-center text-foreground font-medium">
                             <Stethoscope className="h-5 w-5" />
                           </div>
                           <div>
-                            <p className="font-medium">Dr {doctor.prenom} {doctor.nom}</p>
+                            <p className="font-bold">Dr {doctor.prenom} {doctor.nom}</p>
                             <p className="text-sm text-muted-foreground">CIN {doctor.num_cin}</p>
                             <Badge variant="medical" className="mt-1 sm:hidden">{doctor.specialite}</Badge>
                           </div>

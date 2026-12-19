@@ -1,6 +1,9 @@
+import { StatStrip } from '@/components/dashboard/Parts';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge, type BadgeProps } from '@/components/ui/badge';
+import { ZoneMark } from '@/components/site/ZoneMark';
+import { ROLE_ZONE } from '@/lib/zones';
+import type { UserRole } from '@/types';
 import { Input } from '@/components/ui/input';
 import {
   Table,
@@ -10,7 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Users as UsersIcon, Search, Shield } from 'lucide-react';
+import { Users as UsersIcon, Search } from 'lucide-react';
 import { mockUsers } from '@/data/mockData';
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -26,61 +29,31 @@ export default function Users() {
       u.email.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const getRoleBadgeVariant = (role: string): BadgeProps['variant'] => {
-    switch (role) {
-      case 'director':
-        return 'default';
-      case 'doctor':
-        return 'medical';
-      case 'receptionist':
-        return 'info';
-      case 'pharmacist':
-        return 'success';
-      case 'cashier':
-        return 'warning';
-      default:
-        return 'secondary';
-    }
-  };
-
   const roleStats = [
     { role: 'doctor', count: mockUsers.filter(u => u.role === 'doctor').length, label: 'Médecins' },
     { role: 'receptionist', count: mockUsers.filter(u => u.role === 'receptionist').length, label: 'Réceptionnistes' },
     { role: 'patient', count: mockUsers.filter(u => u.role === 'patient').length, label: 'Patients' },
     { role: 'pharmacist', count: mockUsers.filter(u => u.role === 'pharmacist').length, label: 'Pharmaciens' },
     { role: 'cashier', count: mockUsers.filter(u => u.role === 'cashier').length, label: 'Caissiers' },
+    { role: 'director', count: mockUsers.filter(u => u.role === 'director').length, label: 'Direction' },
   ];
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <UsersIcon className="h-6 w-6 text-primary" />
-            Gestion des utilisateurs
+          <h1 className="text-[26px] leading-tight">Gestion des utilisateurs
           </h1>
           <p className="text-muted-foreground">
             Vue d'ensemble de tous les utilisateurs du système
           </p>
         </div>
 
-        {/* Role Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {roleStats.map((stat, index) => (
-            <Card key={stat.role} variant="elevated" className="animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
-              <CardContent className="p-4 text-center">
-                <div className="text-2xl font-bold text-primary">{stat.count}</div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <StatStrip items={roleStats.map((s) => ({ label: s.label, value: s.count }))} />
 
         {/* Search */}
-        <Card>
-          <CardContent className="p-4">
-            <div className="relative">
+        <div className="max-w-md"><div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Rechercher par nom ou email..."
@@ -88,15 +61,13 @@ export default function Users() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
               />
-            </div>
-          </CardContent>
-        </Card>
+            </div></div>
 
         {/* Users Table */}
-        <Card variant="elevated" className="shadow-none hover:shadow-none">
+        <Card >
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Shield className="h-5 w-5 text-primary" />
+              
               Liste des utilisateurs
             </CardTitle>
           </CardHeader>
@@ -128,7 +99,7 @@ export default function Users() {
                             {user.prenom[0]}{user.nom[0]}
                           </div>
                           <div className="min-w-0">
-                            <p className="font-medium">{user.prenom} {user.nom}</p>
+                            <p className="font-bold">{user.prenom} {user.nom}</p>
                             <p className="text-sm text-muted-foreground break-all md:hidden">{user.email}</p>
                           </div>
                         </div>
@@ -136,9 +107,7 @@ export default function Users() {
                       <TableCell className="hidden md:table-cell">{user.email}</TableCell>
                       <TableCell className="hidden lg:table-cell whitespace-nowrap">{user.telephone || '-'}</TableCell>
                       <TableCell>
-                        <Badge variant={getRoleBadgeVariant(user.role)}>
-                          {getRoleLabel(user.role)}
-                        </Badge>
+                        <RoleTag role={user.role}>{getRoleLabel(user.role)}</RoleTag>
                       </TableCell>
                       <TableCell className="hidden sm:table-cell text-muted-foreground">
                         {user.createdAt.toLocaleDateString('fr-FR')}
@@ -152,5 +121,19 @@ export default function Users() {
         </Card>
       </div>
     </DashboardLayout>
+  );
+}
+
+function RoleTag({ role, children }: { role: UserRole; children: React.ReactNode }) {
+  const zone = ROLE_ZONE[role];
+  return (
+    <span className="inline-flex items-center gap-2 text-sm font-bold">
+      {zone ? (
+        <ZoneMark zone={zone} size="sm" />
+      ) : (
+        <span aria-hidden className="inline-flex h-5 w-5 items-center justify-center rounded-[3px] border-2 border-foreground text-[10px] font-bold">P</span>
+      )}
+      {children}
+    </span>
   );
 }

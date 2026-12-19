@@ -1,245 +1,154 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
+/*
+ * Identité : la signalétique d'un centre de soins.
+ * Chaque service est une zone repérée par une lettre et une couleur
+ * (A Accueil, B Consultations, C Pharmacie, D Caisse, E Direction).
+ * Police : Atkinson Hyperlegible Next, dessinée pour la lecture basse vision.
+ */
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 215 25% 15%;
-
+    --background: 216 24% 96%;
+    --foreground: 215 51% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 15%;
-
+    --card-foreground: 215 51% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
-
-    --primary: 217 91% 50%;
+    --popover-foreground: 215 51% 11%;
+    --primary: 234 61% 47%;
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 15% 95%;
-    --secondary-foreground: 215 25% 25%;
-
-    --muted: 210 15% 92%;
-    --muted-foreground: 215 15% 45%;
-
-    --accent: 217 91% 60%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 72% 51%;
+    --secondary: 216 24% 93%;
+    --secondary-foreground: 215 51% 14%;
+    --muted: 216 24% 93%;
+    --muted-foreground: 214 14% 38%;
+    --accent: 216 24% 93%;
+    --accent-foreground: 215 51% 11%;
+    --destructive: 4 76% 40%;
     --destructive-foreground: 0 0% 100%;
+    --border: 215 21% 87%;
+    --input: 215 19% 80%;
+    --ring: 234 61% 47%;
+    --radius: 0.375rem;
 
-    --border: 210 20% 88%;
-    --input: 210 20% 88%;
-    --ring: 217 91% 50%;
+    /* Zones */
+    --zone-a: 234 61% 47%;
+    --zone-b: 283 43% 43%;
+    --zone-c: 168 78% 26%;
+    --zone-d: 35 85% 42%;
+    --zone-e: 4 70% 42%;
+    --ink: 215 51% 11%;
 
-    --radius: 0.75rem;
+    /* États */
+    --ok: 152 64% 28%;
+    --ok-soft: 148 42% 92%;
+    --warn: 32 88% 34%;
+    --warn-soft: 40 90% 91%;
+    --info: 234 61% 42%;
+    --info-soft: 232 70% 95%;
+    --bad-soft: 4 80% 95%;
 
-    /* Custom medical theme tokens */
-    --medical-primary: 217 91% 50%;
-    --medical-primary-light: 217 91% 95%;
-    --medical-secondary: 210 100% 50%;
-    --medical-secondary-light: 210 100% 95%;
-    --medical-accent: 217 91% 60%;
-    --medical-accent-light: 217 91% 95%;
-    --medical-warning: 38 92% 50%;
-    --medical-warning-light: 38 92% 95%;
-    --medical-success: 142 71% 45%;
-    --medical-success-light: 142 71% 95%;
+    /* Compatibilité avec les anciens noms */
+    --medical-primary: var(--primary);
+    --medical-primary-light: var(--info-soft);
+    --medical-secondary: var(--primary);
+    --medical-secondary-light: var(--info-soft);
+    --medical-accent: var(--primary);
+    --medical-accent-light: var(--info-soft);
+    --medical-warning: var(--warn);
+    --medical-warning-light: var(--warn-soft);
+    --medical-success: var(--ok);
+    --medical-success-light: var(--ok-soft);
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 50%) 0%, hsl(210 100% 50%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(217 91% 50% / 0.1) 0%, hsl(210 100% 50% / 0.1) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 20% 98%) 100%);
-    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.9) 0%, hsl(0 0% 100% / 0.7) 100%);
-
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(215 25% 15% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(215 25% 15% / 0.1), 0 2px 4px -2px hsl(215 25% 15% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(215 25% 15% / 0.1), 0 4px 6px -4px hsl(215 25% 15% / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(215 25% 15% / 0.1), 0 8px 10px -6px hsl(215 25% 15% / 0.1);
-    --shadow-glow: 0 0 40px hsl(217 91% 50% / 0.2);
-    --shadow-card: 0 4px 20px hsl(215 25% 15% / 0.08);
-
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 215 25% 25%;
-    --sidebar-primary: 217 91% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 217 91% 95%;
-    --sidebar-accent-foreground: 217 91% 25%;
-    --sidebar-border: 210 20% 92%;
-    --sidebar-ring: 217 91% 50%;
+    --sidebar-background: 215 51% 11%;
+    --sidebar-foreground: 214 25% 80%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 215 51% 11%;
+    --sidebar-accent: 215 40% 17%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 35% 19%;
+    --sidebar-ring: 234 61% 60%;
   }
 
   .dark {
-    --background: 215 25% 8%;
-    --foreground: 210 20% 98%;
+    --background: 215 45% 7%;
+    --foreground: 214 30% 92%;
+    --card: 215 40% 10%;
+    --card-foreground: 214 30% 92%;
+    --popover: 215 40% 10%;
+    --popover-foreground: 214 30% 92%;
+    --primary: 232 85% 72%;
+    --primary-foreground: 215 51% 9%;
+    --secondary: 215 32% 15%;
+    --secondary-foreground: 214 30% 92%;
+    --muted: 215 32% 15%;
+    --muted-foreground: 214 16% 66%;
+    --accent: 215 32% 15%;
+    --accent-foreground: 214 30% 92%;
+    --destructive: 4 75% 62%;
+    --destructive-foreground: 215 51% 9%;
+    --border: 215 30% 18%;
+    --input: 215 26% 26%;
+    --ring: 232 85% 72%;
 
-    --card: 215 25% 12%;
-    --card-foreground: 210 20% 98%;
+    --zone-a: 232 85% 72%;
+    --zone-b: 283 55% 72%;
+    --zone-c: 166 55% 55%;
+    --zone-d: 38 85% 62%;
+    --zone-e: 4 75% 66%;
 
-    --popover: 215 25% 12%;
-    --popover-foreground: 210 20% 98%;
+    --ok: 150 50% 60%;
+    --ok-soft: 152 40% 14%;
+    --warn: 38 85% 64%;
+    --warn-soft: 35 50% 14%;
+    --info: 232 85% 76%;
+    --info-soft: 232 40% 17%;
+    --bad-soft: 4 45% 16%;
 
-    --primary: 217 91% 55%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 215 20% 18%;
-    --secondary-foreground: 210 20% 90%;
-
-    --muted: 215 20% 18%;
-    --muted-foreground: 215 15% 60%;
-
-    --accent: 217 91% 65%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 215 20% 20%;
-    --input: 215 20% 20%;
-    --ring: 217 91% 55%;
-
-    --sidebar-background: 215 25% 10%;
-    --sidebar-foreground: 210 20% 90%;
-    --sidebar-primary: 217 91% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 215 20% 18%;
-    --sidebar-accent-foreground: 210 20% 90%;
-    --sidebar-border: 215 20% 20%;
-    --sidebar-ring: 217 91% 55%;
-
-    /* Fonds teintés (encarts, pastilles) assombris pour garder le contraste */
-    --medical-primary-light: 217 60% 18%;
-    --medical-secondary-light: 210 70% 17%;
-    --medical-accent-light: 217 60% 18%;
-    --medical-warning-light: 38 60% 15%;
-    --medical-success-light: 142 45% 14%;
-    --medical-warning: 38 92% 58%;
-    --medical-success: 142 60% 52%;
-    --medical-secondary: 210 100% 66%;
+    --sidebar-background: 215 48% 5%;
+    --sidebar-accent: 215 35% 12%;
+    --sidebar-border: 215 30% 13%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+    font-feature-settings: 'tnum' 0;
   }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    @apply font-semibold tracking-tight;
-  }
+  h1, h2, h3, h4 { @apply font-bold tracking-[-0.01em]; text-wrap: balance; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+  ::selection { background: hsl(var(--primary) / 0.18); }
 }
 
+/*
+ * Anciennes classes décoratives : neutralisées pour garder une interface plate.
+ */
 @layer utilities {
-  .glass {
-    @apply backdrop-blur-xl bg-white/80 border border-white/20;
-  }
-
-  .glass-card {
-    background: var(--gradient-glass);
-    @apply backdrop-blur-xl border border-white/30 shadow-card;
-  }
-
-  .gradient-primary {
-    background: var(--gradient-primary);
-  }
-
-  .gradient-hero {
-    background: var(--gradient-hero);
-  }
-
-  .shadow-card {
-    box-shadow: var(--shadow-card);
-  }
-
-  .shadow-glow {
-    box-shadow: var(--shadow-glow);
-  }
-
-  .text-gradient {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-pulse-soft {
-    animation: pulse-soft 3s ease-in-out infinite;
-  }
-
-  .animate-slide-up {
-    animation: slide-up 0.6s ease-out;
-  }
-
-  .animate-fade-in {
-    animation: fade-in 0.5s ease-out;
-  }
-
-  .animate-scale-in {
-    animation: scale-in 0.3s ease-out;
-  }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .glass, .glass-card { @apply bg-card border border-border; }
+  .gradient-primary { background: hsl(var(--primary)); }
+  .gradient-hero { background: transparent; }
+  .shadow-card, .shadow-glow { box-shadow: none; }
+  .text-gradient { color: hsl(var(--foreground)); }
+  .animate-float, .animate-pulse-soft, .animate-slide-up, .animate-scale-in { animation: none; }
+  .animate-fade-in { animation: fade-in 0.25s ease-out; }
+  .bg-zone-a { background-color: hsl(var(--zone-a)); }
+  .bg-zone-b { background-color: hsl(var(--zone-b)); }
+  .bg-zone-c { background-color: hsl(var(--zone-c)); }
+  .bg-zone-d { background-color: hsl(var(--zone-d)); }
+  .bg-zone-e { background-color: hsl(var(--zone-e)); }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-@keyframes pulse-soft {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
 @layer components {

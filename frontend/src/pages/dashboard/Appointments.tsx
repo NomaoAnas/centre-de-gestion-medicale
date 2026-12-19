@@ -149,13 +149,11 @@ export default function Appointments() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Calendar className="h-6 w-6 text-primary" />
-              {isDoctor ? 'Mes rendez-vous' : 'Gestion des rendez-vous'}
+            <h1 className="text-[26px] leading-tight">{isDoctor ? 'Mes rendez-vous' : 'Gestion des rendez-vous'}
             </h1>
             <p className="text-muted-foreground">
               {visibleAppointments.length} rendez-vous au total
@@ -303,7 +301,7 @@ export default function Appointments() {
         </div>
 
         {/* Table */}
-        <Card variant="elevated" className="shadow-none hover:shadow-none">
+        <Card >
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <Table>
@@ -329,11 +327,8 @@ export default function Appointments() {
                     <TableRow key={appointment.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
                       <TableCell>
                         <div className="flex items-center gap-2">
-                          <div className="hidden sm:flex h-10 w-10 shrink-0 rounded-xl bg-primary/10 items-center justify-center">
-                            <Calendar className="h-5 w-5 text-primary" />
-                          </div>
                           <div>
-                            <p className="font-medium whitespace-nowrap">{formatDate(appointment.date)}</p>
+                            <p className="font-bold whitespace-nowrap">{formatDate(appointment.date)}</p>
                             <p className="text-sm text-muted-foreground flex items-center gap-1">
                               <Clock className="h-3 w-3" />
                               {appointment.heure}
@@ -342,13 +337,13 @@ export default function Appointments() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <p className="font-medium">{appointment.patient?.prenom} {appointment.patient?.nom}</p>
+                        <p className="font-bold">{appointment.patient?.prenom} {appointment.patient?.nom}</p>
                         <p className="text-sm text-muted-foreground">CIN {appointment.patient?.numero_cin}</p>
                         <p className="text-sm text-muted-foreground md:hidden">Dr {appointment.doctor?.prenom} {appointment.doctor?.nom}</p>
                         <div className="mt-1 sm:hidden">{getStatusBadge(appointment.status)}</div>
                       </TableCell>
                       <TableCell className="hidden md:table-cell">
-                        <p className="font-medium">Dr {appointment.doctor?.prenom} {appointment.doctor?.nom}</p>
+                        <p className="font-bold">Dr {appointment.doctor?.prenom} {appointment.doctor?.nom}</p>
                         <p className="text-sm text-muted-foreground">{appointment.doctor?.specialite}</p>
                       </TableCell>
                       <TableCell className="hidden lg:table-cell">
@@ -370,7 +365,7 @@ export default function Appointments() {
                                 onClick={() => handleStatusChange(appointment.id, 'completed')}
                                 aria-label="Marquer comme terminé"
                               >
-                                <CheckCircle className="h-4 w-4 text-medical-success" />
+                                <CheckCircle className="h-4 w-4 text-ok" />
                               </Button>
                               <Button
                                 variant="ghost"

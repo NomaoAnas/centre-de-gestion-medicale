@@ -1,25 +1,37 @@
 import { useAuth } from '@/contexts/AuthContext';
-import { Card } from '@/components/ui/card';
-import { Receipt } from 'lucide-react';
 import DashboardLayout from '@/components/layout/DashboardLayout';
+import { Empty, PageHeader, Panel, StatStrip } from '@/components/dashboard/Parts';
+import { InvoiceStatus } from '@/components/dashboard/Status';
+import { mockInvoices } from '@/data/mockData';
+import { formatDate, formatTND } from '@/lib/utils';
 
 export default function MyInvoices() {
   const { user } = useAuth();
+  const mine = mockInvoices.filter((i) => i.patientId === user?.patientId).sort((a, b) => b.date.localeCompare(a.date));
+  const due = mine.filter((i) => i.status === 'pending').reduce((s, i) => s + i.montant, 0);
+  const paid = mine.filter((i) => i.status === 'paid').reduce((s, i) => s + i.montant, 0);
 
   return (
     <DashboardLayout>
-      <div className="max-w-2xl mx-auto mt-8">
-        <Card className="p-8 border border-border rounded-2xl flex flex-col items-center gap-4">
-          <Receipt className="h-10 w-10 text-primary mb-2" />
-          <h2 className="text-2xl font-bold mb-2 text-primary">Mes factures</h2>
-          <p className="text-muted-foreground text-center mb-4">
-            Retrouvez ici l'historique de vos paiements et factures médicales.
-          </p>
-          {/* Affichage des factures réelles à implémenter ici */}
-          <div className="w-full text-center text-muted-foreground">
-            (Affichage des factures à venir)
-          </div>
-        </Card>
+      <div className="space-y-6">
+        <PageHeader title="Mes factures" description="Les factures se règlent à la caisse du centre." />
+        <StatStrip items={[{ label: 'À régler', value: formatTND(due), tone: due ? 'warn' : 'default' }, { label: 'Déjà réglé', value: formatTND(paid) }]} />
+        <Panel title="Factures">
+          {mine.length === 0 ? (
+            <Empty>Aucune facture.</Empty>
+          ) : (
+            <ul className="divide-y">
+              {mine.map((i) => (
+                <li key={i.id} className="grid grid-cols-[96px_1fr_auto_auto] items-center gap-4 px-5 py-3.5">
+                  <span className="text-sm font-bold tabular">{formatDate(i.date)}</span>
+                  <span className="min-w-0 truncate text-sm">{i.description}</span>
+                  <span className="text-sm font-bold tabular">{formatTND(i.montant)}</span>
+                  <InvoiceStatus status={i.status} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
       </div>
     </DashboardLayout>
   );

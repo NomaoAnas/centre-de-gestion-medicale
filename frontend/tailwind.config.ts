@@ -15,9 +15,21 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+        sans: ["Atkinson Hyperlegible Next Variable", "system-ui", "sans-serif"],
       },
       colors: {
+        ink: "hsl(var(--ink))",
+        zone: {
+          a: "hsl(var(--zone-a))",
+          b: "hsl(var(--zone-b))",
+          c: "hsl(var(--zone-c))",
+          d: "hsl(var(--zone-d))",
+          e: "hsl(var(--zone-e))",
+        },
+        ok: { DEFAULT: "hsl(var(--ok))", soft: "hsl(var(--ok-soft))" },
+        warn: { DEFAULT: "hsl(var(--warn))", soft: "hsl(var(--warn-soft))" },
+        info: { DEFAULT: "hsl(var(--info))", soft: "hsl(var(--info-soft))" },
+        bad: { soft: "hsl(var(--bad-soft))" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

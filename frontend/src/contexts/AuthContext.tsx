@@ -16,7 +16,7 @@ const roleLabels: Record<UserRole, string> = {
   receptionist: 'Réceptionniste',
   patient: 'Patient',
   doctor: 'Médecin',
-  director: 'Directeur',
+  director: 'Direction',
   pharmacist: 'Pharmacien',
   cashier: 'Caissier',
 };

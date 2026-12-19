@@ -121,13 +121,11 @@ export default function Patients() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Users className="h-6 w-6 text-primary" />
-              Gestion des patients
+            <h1 className="text-[26px] leading-tight">Gestion des patients
             </h1>
             <p className="text-muted-foreground">
               {patients.length} patient(s) enregistré(s)
@@ -284,9 +282,7 @@ export default function Patients() {
         </div>
 
         {/* Search */}
-        <Card>
-          <CardContent className="p-4">
-            <div className="relative">
+        <div className="max-w-md"><div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Rechercher par CIN, nom ou prénom..."
@@ -294,12 +290,10 @@ export default function Patients() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
               />
-            </div>
-          </CardContent>
-        </Card>
+            </div></div>
 
         {/* Table */}
-        <Card variant="elevated" className="shadow-none hover:shadow-none">
+        <Card >
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <Table>
@@ -330,7 +324,7 @@ export default function Patients() {
                             {patient.prenom[0]}{patient.nom[0]}
                           </div>
                           <div className="min-w-0">
-                            <p className="font-medium">{patient.prenom} {patient.nom}</p>
+                            <p className="font-bold">{patient.prenom} {patient.nom}</p>
                             <p className="text-sm text-muted-foreground break-all">{patient.email}</p>
                             <p className="text-sm text-muted-foreground sm:hidden">CIN {patient.numero_cin} · {patient.ville}</p>
                           </div>

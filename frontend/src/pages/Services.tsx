@@ -1,198 +1,121 @@
 import { Link } from 'react-router-dom';
-import { Navbar } from '@/components/layout/Navbar';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import {
-  Heart,
-  Stethoscope,
-  Brain,
-  Eye,
-  Smile,
-  Users,
-  Microscope,
-  Pill,
-  Ambulance,
-  Calendar,
-  FileText,
-  Shield,
-  ArrowRight,
-  CheckCircle,
-} from 'lucide-react';
+import { PublicLayout } from '@/components/site/PublicLayout';
+import { ZoneMark } from '@/components/site/ZoneMark';
+import { ZONES, zoneBg, type ZoneKey } from '@/lib/zones';
+import { cn } from '@/lib/utils';
 
-import Footer from '@/components/layout/Footer';
-
-const mainServices = [
-  {
-    icon: Stethoscope,
-    title: 'Consultations médicales',
-    description: 'Consultations avec nos médecins spécialisés dans un cadre moderne et accueillant.',
-    features: ['Médecine générale', 'Spécialités médicales', 'Suivi personnalisé'],
+const details: Record<ZoneKey, { who: string; items: string[] }> = {
+  a: {
+    who: 'Réceptionniste',
+    items: [
+      'Fiche patient : CIN, coordonnées, ville, groupe sanguin.',
+      'Recherche par CIN, nom ou prénom.',
+      'Prise de rendez-vous en filtrant les médecins par spécialité.',
+      'Modification, clôture ou annulation d’un rendez-vous.',
+    ],
   },
-  {
-    icon: Microscope,
-    title: 'Examens et analyses',
-    description: 'Laboratoire équipé des dernières technologies pour des résultats précis et rapides.',
-    features: ['Analyses sanguines', 'Imagerie médicale', 'Tests spécialisés'],
+  b: {
+    who: 'Médecin',
+    items: [
+      'Planning du jour et rendez-vous à venir, limités à ses patients.',
+      'Notes de consultation sur chaque rendez-vous.',
+      'Historique médical par patient : consultations, examens, traitements.',
+      'Ajout d’une entrée au dossier.',
+    ],
   },
-  {
-    icon: Ambulance,
-    title: 'Urgences 24/7',
-    description: 'Service d\'urgences disponible 24h/24 avec une équipe médicale expérimentée.',
-    features: ['Disponibilité permanente', 'Équipe d\'urgence', 'Prise en charge rapide'],
+  c: {
+    who: 'Pharmacien',
+    items: [
+      'Inventaire des médicaments avec leur référence.',
+      'Mise à jour des quantités en stock.',
+      'Signalement des stocks faibles et des ruptures.',
+    ],
   },
-  {
-    icon: Pill,
-    title: 'Pharmacie intégrée',
-    description: 'Pharmacie sur place pour un accès immédiat à vos médicaments prescrits.',
-    features: ['Médicaments disponibles', 'Conseils pharmaceutiques', 'Suivi des stocks'],
+  d: {
+    who: 'Caissier',
+    items: [
+      'Création et modification des factures.',
+      'Enregistrement des paiements.',
+      'Total encaissé et montant restant à encaisser.',
+    ],
   },
-];
-
-const specialties = [
-  { icon: Heart, name: 'Cardiologie', description: 'Diagnostic et traitement des maladies cardiaques' },
-  { icon: Brain, name: 'Neurologie', description: 'Troubles du système nerveux central et périphérique' },
-  { icon: Eye, name: 'Ophtalmologie', description: 'Soins complets de la vision et des yeux' },
-  { icon: Smile, name: 'Dentisterie', description: 'Soins dentaires préventifs et curatifs' },
-  { icon: Users, name: 'Pédiatrie', description: 'Santé et bien-être des enfants' },
-  { icon: Stethoscope, name: 'Médecine générale', description: 'Suivi médical et prévention' },
-];
-
-const digitalServices = [
-  {
-    icon: Calendar,
-    title: 'Prise de rendez-vous en ligne',
-    description: 'Réservez vos consultations 24h/24 depuis notre plateforme',
+  e: {
+    who: 'Direction',
+    items: [
+      'Médecins : spécialité, contact, jours de consultation.',
+      'Comptes utilisateurs et rôles.',
+      'Vue d’ensemble : médecins, patients, rendez-vous, encaissements.',
+    ],
   },
-  {
-    icon: FileText,
-    title: 'Dossier médical numérique',
-    description: 'Accédez à votre historique médical à tout moment',
-  },
-  {
-    icon: Shield,
-    title: 'Données sécurisées',
-    description: 'Vos informations protégées par les dernières normes de sécurité',
-  },
-];
+};
 
 export default function Services() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      
-     
-
-      {/* Main Services */}
-      <section className="py-20 lg:py-28">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Services <span className="text-gradient">principaux</span>
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-2 gap-8">
-            {mainServices.map((service, index) => (
-              <Card key={index} className="p-8 border-0 shadow-xl hover:shadow-2xl transition-shadow">
-                <div className="flex gap-6">
-                  <div className="h-16 w-16 rounded-2xl gradient-primary flex items-center justify-center shrink-0">
-                    <service.icon className="h-8 w-8 text-primary-foreground" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-2">{service.title}</h3>
-                    <p className="text-muted-foreground mb-4">{service.description}</p>
-                    <ul className="space-y-2">
-                      {service.features.map((feature, i) => (
-                        <li key={i} className="flex items-center gap-2 text-sm">
-                          <CheckCircle className="h-4 w-4 text-primary" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Specialties */}
-      <section className="py-20 lg:py-28 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Nos <span className="text-gradient">spécialités</span>
-            </h2>
-            <p className="text-muted-foreground">
-              Une équipe de médecins experts dans différents domaines médicaux
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            {specialties.map((specialty, index) => (
-              <Card key={index} className="p-6 text-center border-0 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
-                <div className="h-14 w-14 rounded-2xl gradient-primary flex items-center justify-center mx-auto mb-4">
-                  <specialty.icon className="h-7 w-7 text-primary-foreground" />
-                </div>
-                <h3 className="text-lg font-bold mb-2">{specialty.name}</h3>
-                <p className="text-sm text-muted-foreground">{specialty.description}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Digital Services */}
-      <section className="py-20 lg:py-28">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Services <span className="text-gradient">numériques</span>
-            </h2>
-            <p className="text-muted-foreground">
-              Profitez de notre plateforme moderne pour gérer votre santé en toute simplicité
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {digitalServices.map((service, index) => (
-              <Card key={index} className="p-8 text-center border-0 shadow-lg">
-                <div className="h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
-                  <service.icon className="h-8 w-8 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-                <p className="text-muted-foreground">{service.description}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 gradient-primary">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
-            Besoin d'une consultation ?
-          </h2>
-          <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
-            Notre équipe est disponible pour vous accompagner. Prenez rendez-vous dès maintenant.
+    <PublicLayout>
+      <section className="border-b bg-card">
+        <div className="mx-auto max-w-6xl px-5 py-14">
+          <h1 className="text-[40px] leading-tight">Fonctionnalités</h1>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+            Chaque zone du centre a son espace. On n'y voit que ce dont son métier a besoin.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-primary hover:bg-white/90" asChild>
-              <Link to="/login">
-                Prendre rendez-vous
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-            <Button size="lg" variant="outline" className="border-white/30 bg-white/10 text-primary-foreground hover:bg-white hover:text-primary" asChild>
-              <Link to="/contact">
-                Nous contacter
-              </Link>
-            </Button>
-          </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <Footer />
-    </div>
+      <div className="mx-auto max-w-6xl px-5 py-6">
+        {ZONES.map((z) => (
+          <section key={z.key} id={`zone-${z.key}`} className="scroll-mt-24 border-b py-12 last:border-0">
+            <div className="grid gap-8 md:grid-cols-[minmax(240px,0.8fr)_1.2fr]">
+              <div>
+                <div className="flex items-center gap-4">
+                  <ZoneMark zone={z.key} size="lg" />
+                  <div>
+                    <h2 className="text-2xl leading-tight">{z.name}</h2>
+                    <p className="text-sm text-muted-foreground">Espace {details[z.key].who.toLowerCase()}</p>
+                  </div>
+                </div>
+                <span className={cn('mt-6 block h-1 w-16 rounded-full', zoneBg[z.key])} aria-hidden />
+              </div>
+              <ul className="space-y-3">
+                {details[z.key].items.map((item) => (
+                  <li key={item} className="flex gap-3 text-[16px] leading-relaxed">
+                    <span className={cn('mt-[9px] h-2 w-2 shrink-0 rounded-[1px]', zoneBg[z.key])} aria-hidden />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))}
+
+        <section className="border-t py-12">
+          <div className="grid gap-8 md:grid-cols-[minmax(240px,0.8fr)_1.2fr]">
+            <div className="flex items-center gap-4">
+              <span aria-hidden className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border-2 border-foreground text-xl font-bold">P</span>
+              <div>
+                <h2 className="text-2xl leading-tight">Espace patient</h2>
+                <p className="text-sm text-muted-foreground">Le patient passe par toutes les zones</p>
+              </div>
+            </div>
+            <ul className="space-y-3">
+              {['Ses rendez-vous à venir et passés.', 'Son dossier médical.', 'Ses factures et ce qui reste à régler.'].map((item) => (
+                <li key={item} className="flex gap-3 text-[16px] leading-relaxed">
+                  <span className="mt-[9px] h-2 w-2 shrink-0 rounded-[1px] bg-foreground" aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <section className="border-t bg-card">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-12">
+          <p className="text-xl font-bold">Voir chaque espace avec un compte de démonstration.</p>
+          <Link to="/login" className="inline-flex h-11 items-center rounded-md bg-primary px-5 font-bold text-primary-foreground hover:bg-primary/90">
+            Ouvrir la démonstration
+          </Link>
+        </div>
+      </section>
+    </PublicLayout>
   );
 }

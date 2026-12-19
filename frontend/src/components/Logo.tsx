@@ -2,28 +2,36 @@ import { cn } from '@/lib/utils';
 
 export const APP_NAME = 'Centre de Gestion Médicale';
 
+/** Croix formée de cinq carrés, un par zone du centre. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 30 30" className={cn('h-8 w-8 shrink-0', className)} aria-hidden>
+      <rect x="10.5" y="0.5" width="9" height="9" rx="1.2" fill="hsl(var(--zone-a))" />
+      <rect x="0.5" y="10.5" width="9" height="9" rx="1.2" fill="hsl(var(--zone-b))" />
+      <rect x="10.5" y="10.5" width="9" height="9" rx="1.2" fill="hsl(var(--zone-e))" />
+      <rect x="20.5" y="10.5" width="9" height="9" rx="1.2" fill="hsl(var(--zone-c))" />
+      <rect x="10.5" y="20.5" width="9" height="9" rx="1.2" fill="hsl(var(--zone-d))" />
+    </svg>
+  );
+}
+
 interface LogoProps {
-  /** Taille du pictogramme */
   size?: 'sm' | 'md' | 'lg';
-  /** Afficher le nom à côté du pictogramme */
   withName?: boolean;
   className?: string;
   nameClassName?: string;
 }
 
-const sizes = {
-  sm: 'h-8 w-8',
-  md: 'h-10 w-10',
-  lg: 'h-14 w-14',
-};
-
-/** Logo du produit : même pictogramme que le favicon (public/logo.png), partout. */
 export function Logo({ size = 'md', withName = true, className, nameClassName }: LogoProps) {
   return (
-    <span className={cn('flex items-center gap-2', className)}>
-      <img src="/logo.png" alt={withName ? '' : APP_NAME} className={cn(sizes[size], 'shrink-0 object-contain')} />
+    <span className={cn('flex items-center gap-2.5', className)}>
+      <LogoMark className={cn(size === 'sm' && 'h-6 w-6', size === 'lg' && 'h-11 w-11')} />
       {withName && (
-        <span className={cn('text-xl font-bold leading-tight text-gradient', nameClassName)}>{APP_NAME}</span>
+        <span className={cn('text-[15px] font-bold leading-[1.1] tracking-[-0.01em]', nameClassName)}>
+          Centre de Gestion
+          <br />
+          Médicale
+        </span>
       )}
     </span>
   );

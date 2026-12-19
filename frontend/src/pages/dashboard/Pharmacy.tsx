@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { StatStrip } from '@/components/dashboard/Parts';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -106,13 +107,11 @@ export default function Pharmacy() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Pill className="h-6 w-6 text-primary" />
-              Gestion de la pharmacie
+            <h1 className="text-[26px] leading-tight">Gestion de la pharmacie
             </h1>
             <p className="text-muted-foreground">
               {medications.length} médicament(s) • {totalStock} unités en stock
@@ -186,47 +185,16 @@ export default function Pharmacy() {
           </Dialog>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Card variant="elevated">
-            <CardContent className="p-4 flex items-center gap-4">
-              <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                <Pill className="h-6 w-6 text-primary" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{medications.length}</p>
-                <p className="text-sm text-muted-foreground">Médicaments</p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card variant="elevated">
-            <CardContent className="p-4 flex items-center gap-4">
-              <div className="h-12 w-12 rounded-xl bg-medical-success-light flex items-center justify-center">
-                <Pill className="h-6 w-6 text-medical-success" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{totalStock}</p>
-                <p className="text-sm text-muted-foreground">Unités en stock</p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card variant="elevated">
-            <CardContent className="p-4 flex items-center gap-4">
-              <div className="h-12 w-12 rounded-xl bg-medical-warning-light flex items-center justify-center">
-                <AlertTriangle className="h-6 w-6 text-medical-warning" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{lowStockCount}</p>
-                <p className="text-sm text-muted-foreground">Stock faible</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        <StatStrip
+          items={[
+            { label: 'Médicaments', value: medications.length },
+            { label: 'Unités en stock', value: totalStock.toLocaleString('fr-FR') },
+            { label: 'Sous le seuil', value: lowStockCount, tone: lowStockCount > 0 ? 'warn' : 'default' },
+          ]}
+        />
 
         {/* Search */}
-        <Card>
-          <CardContent className="p-4">
-            <div className="relative">
+        <div className="max-w-md"><div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Rechercher un médicament..."
@@ -234,12 +202,10 @@ export default function Pharmacy() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
               />
-            </div>
-          </CardContent>
-        </Card>
+            </div></div>
 
         {/* Table */}
-        <Card variant="elevated" className="shadow-none hover:shadow-none">
+        <Card >
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <Table>
@@ -262,14 +228,11 @@ export default function Pharmacy() {
                   )}
                   {filteredMedications.map((medication, index) => (
                     <TableRow key={medication.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.05}s` }}>
-                      <TableCell className="hidden sm:table-cell font-medium">{medication.referenceMedicament}</TableCell>
+                      <TableCell className="hidden sm:table-cell font-bold">{medication.referenceMedicament}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <div className="hidden sm:flex h-10 w-10 shrink-0 rounded-xl bg-primary/10 items-center justify-center">
-                            <Pill className="h-5 w-5 text-primary" />
-                          </div>
                           <div>
-                            <span className="font-medium">{medication.nomMedicament}</span>
+                            <span className="font-bold">{medication.nomMedicament}</span>
                             <p className="text-sm text-muted-foreground sm:hidden">{medication.referenceMedicament}</p>
                             <div className="mt-1 sm:hidden"><StockBadge quantite={medication.quantite} /></div>
                           </div>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { StatStrip } from '@/components/dashboard/Parts';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -125,13 +126,11 @@ export default function Invoices() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Receipt className="h-6 w-6 text-primary" />
-              Gestion des factures
+            <h1 className="text-[26px] leading-tight">Gestion des factures
             </h1>
             <p className="text-muted-foreground">
               {invoices.length} facture(s) au total
@@ -214,47 +213,16 @@ export default function Invoices() {
           </Dialog>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Card variant="elevated">
-            <CardContent className="p-4 flex items-center gap-4">
-              <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                <Receipt className="h-6 w-6 text-primary" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{invoices.length}</p>
-                <p className="text-sm text-muted-foreground">Total factures</p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card variant="elevated">
-            <CardContent className="p-4 flex items-center gap-4">
-              <div className="h-12 w-12 rounded-xl bg-medical-warning-light flex items-center justify-center">
-                <Clock className="h-6 w-6 text-medical-warning" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{formatTND(totalPending)}</p>
-                <p className="text-sm text-muted-foreground">En attente</p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card variant="elevated">
-            <CardContent className="p-4 flex items-center gap-4">
-              <div className="h-12 w-12 rounded-xl bg-medical-success-light flex items-center justify-center">
-                <CreditCard className="h-6 w-6 text-medical-success" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{formatTND(totalPaid)}</p>
-                <p className="text-sm text-muted-foreground">Payées</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        <StatStrip
+          items={[
+            { label: 'Factures', value: invoices.length },
+            { label: 'En attente', value: formatTND(totalPending), tone: totalPending > 0 ? 'warn' : 'default' },
+            { label: 'Encaissé', value: formatTND(totalPaid) },
+          ]}
+        />
 
         {/* Search */}
-        <Card>
-          <CardContent className="p-4">
-            <div className="relative">
+        <div className="max-w-md"><div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Rechercher une facture..."
@@ -262,12 +230,10 @@ export default function Invoices() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
               />
-            </div>
-          </CardContent>
-        </Card>
+            </div></div>
 
         {/* Table */}
-        <Card variant="elevated" className="shadow-none hover:shadow-none">
+        <Card >
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <Table>
@@ -300,7 +266,7 @@ export default function Invoices() {
                             {invoice.patient?.prenom[0]}{invoice.patient?.nom[0]}
                           </div>
                           <div className="min-w-0">
-                            <p className="font-medium">{invoice.patient?.prenom} {invoice.patient?.nom}</p>
+                            <p className="font-bold">{invoice.patient?.prenom} {invoice.patient?.nom}</p>
                             <p className="text-sm text-muted-foreground hidden sm:block">CIN {invoice.patient?.numero_cin}</p>
                             <p className="text-sm text-muted-foreground sm:hidden">{formatDate(invoice.date)}</p>
                             <p className="text-sm text-muted-foreground lg:hidden">{invoice.description}</p>
@@ -330,7 +296,7 @@ export default function Invoices() {
                               aria-label="Marquer comme payée"
                               title="Marquer comme payée"
                             >
-                              <CheckCircle className="h-4 w-4 text-medical-success" />
+                              <CheckCircle className="h-4 w-4 text-ok" />
                             </Button>
                           )}
                         </div>

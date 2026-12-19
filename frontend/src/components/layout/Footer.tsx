@@ -1,65 +1,46 @@
-import React from "react";
-
-
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin } from 'lucide-react';
 import { Logo } from '@/components/Logo';
+import { ZONES } from '@/lib/zones';
+import { ZoneMark } from '@/components/site/ZoneMark';
 
-const Footer: React.FC = () => {
+export function Footer() {
   return (
-    <footer className="py-12 bg-card border-t border-border mt-8">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
-          <div>
-            <Logo className="mb-4" />
-            <p className="text-sm text-muted-foreground">
-              Ensemble, construisons un futur plus sain pour vous et vos proches.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4">Liens rapides</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/about" className="hover:text-primary transition-colors">À propos</Link></li>
-              <li><Link to="/services" className="hover:text-primary transition-colors">Services</Link></li>
-              <li><Link to="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4">Services</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>Consultations</li>
-              <li>Examens</li>
-              <li>Urgences</li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4">Contact</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-primary" />
-                +216 52587896
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-primary" />
-                centre-medicale@gmail.com
-              </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-primary" />
-                Tunis, Tunisie
-              </li>
-            </ul>
-          </div>
+    <footer className="border-t bg-card">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="max-w-xs">
+          <Logo />
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Application de gestion d'un centre médical, construite en architecture orientée services. Données de démonstration fictives.
+          </p>
         </div>
-
-        <div className="pt-8 border-t border-border text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Centre de Gestion Médicale. Tous droits réservés.</p>
+        <div>
+          <p className="text-sm font-bold">Plan du centre</p>
+          <ul className="mt-3 space-y-2">
+            {ZONES.map((z) => (
+              <li key={z.key} className="flex items-center gap-2.5 text-sm text-muted-foreground">
+                <ZoneMark zone={z.key} size="sm" />
+                {z.name}
+              </li>
+            ))}
+          </ul>
         </div>
+        <div>
+          <p className="text-sm font-bold">Le projet</p>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li><Link to="/services" className="hover:text-foreground">Fonctionnalités</Link></li>
+            <li><Link to="/about" className="hover:text-foreground">Architecture</Link></li>
+            <li><Link to="/contact" className="hover:text-foreground">Contact</Link></li>
+            <li><Link to="/login" className="hover:text-foreground">Espace de démonstration</Link></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t">
+        <p className="mx-auto max-w-6xl px-5 py-5 text-[13px] text-muted-foreground">
+          Projet universitaire, Faculté des Sciences de Monastir, 2025.
+        </p>
       </div>
     </footer>
   );
-};
+}
 
 export default Footer;
